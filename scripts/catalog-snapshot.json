@@ -30,7 +30,7 @@
         {
           "id": "c5cbc752-3440-4798-a6fb-68a2cec1006c",
           "title": "200g",
-          "price": 195,
+          "price": 179,
           "compareAtPrice": 210,
           "sku": "SPM-200",
           "stockQuantity": 1
@@ -38,7 +38,7 @@
         {
           "id": "46919c3c-a1c4-4815-a109-d9f2908c2370",
           "title": "300 gm",
-          "price": 279,
+          "price": 249,
           "compareAtPrice": 305,
           "sku": "SPM-350",
           "stockQuantity": 1
@@ -46,7 +46,7 @@
         {
           "id": "c1da4471-9372-4440-979b-2bdedf4f5355",
           "title": "500g",
-          "price": 399,
+          "price": 349,
           "compareAtPrice": 430,
           "sku": "SPM-500",
           "stockQuantity": 0
@@ -54,7 +54,7 @@
         {
           "id": "5a46dac6-9819-450c-9bc1-7b8fc0445cd6",
           "title": "1kg",
-          "price": 729,
+          "price": 699,
           "compareAtPrice": 850,
           "sku": "SPM-1KG",
           "stockQuantity": 1
@@ -62,7 +62,7 @@
         {
           "id": "be791df1-94d7-45b8-bf64-81d8dabbf3eb",
           "title": "5 Kg",
-          "price": 3495,
+          "price": 3395,
           "compareAtPrice": 4400,
           "sku": "SPM-5KG",
           "stockQuantity": 1
@@ -99,7 +99,7 @@
         {
           "id": "f1072ffc-1ee8-423e-8d46-113bf22792d8",
           "title": "200g",
-          "price": 179,
+          "price": 169,
           "compareAtPrice": 200,
           "sku": "SV-200",
           "stockQuantity": 1
@@ -107,7 +107,7 @@
         {
           "id": "2bbf060d-2b65-417c-9852-1a0686eafc1a",
           "title": "500g",
-          "price": 349,
+          "price": 329,
           "compareAtPrice": 375,
           "sku": "SV-500",
           "stockQuantity": 0
@@ -115,7 +115,7 @@
         {
           "id": "2af1f091-63c4-4e36-9cc8-1c88e7c8a8db",
           "title": "1kg",
-          "price": 659,
+          "price": 619,
           "compareAtPrice": 750,
           "sku": "SV-1KG",
           "stockQuantity": 1
@@ -151,7 +151,7 @@
         {
           "id": "f873a920-627a-4697-ac71-d5965c866d32",
           "title": "200 gm",
-          "price": 169,
+          "price": 139,
           "compareAtPrice": 205,
           "sku": "SA-200 gm",
           "stockQuantity": 1
@@ -159,7 +159,7 @@
         {
           "id": "37713afd-732f-4aac-a65d-ba6b9e0224eb",
           "title": "500g",
-          "price": 275,
+          "price": 249,
           "compareAtPrice": 320,
           "sku": "SA-500 gm",
           "stockQuantity": 0
@@ -167,7 +167,7 @@
         {
           "id": "aa6a1c31-5127-40c3-b251-ebc18130e2b4",
           "title": "1kg",
-          "price": 479,
+          "price": 379,
           "compareAtPrice": 560,
           "sku": "SA-1KG",
           "stockQuantity": 1
@@ -175,7 +175,7 @@
         {
           "id": "637f7ea5-2c1b-4cf1-b5fb-024da1fc58e7",
           "title": "10kg",
-          "price": 4699,
+          "price": 3599,
           "compareAtPrice": 5200,
           "sku": "SA-10KG",
           "stockQuantity": 1
