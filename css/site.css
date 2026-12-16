@@ -1388,3 +1388,14 @@ body:has(.nav-bar.nav-scrolled) .faq-jump-bar { top: 64px; }
   .qa-icon { width: 30px; height: 30px; }
   .faq-end .doc-help .btn { width: 100%; }
 }
+
+/* Product cooking reel (product pages, #watch) */
+.watch-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.watch-copy p { margin: 16px 0 24px; max-width: 42ch; }
+.watch-link { display: inline-block; padding: 12px 22px; border-radius: 999px; border: 1.5px solid currentColor; font-weight: 700; text-decoration: none; }
+.watch-frame { width: 100%; max-width: 400px; justify-self: center; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 20px 40px rgba(0, 0, 0, .25); }
+.watch-frame iframe { display: block; width: 100%; aspect-ratio: 9 / 16; min-height: 560px; border: 0; }
+@media (max-width: 900px) {
+  .watch-grid { grid-template-columns: 1fr; }
+  .watch-frame iframe { min-height: 520px; }
+}

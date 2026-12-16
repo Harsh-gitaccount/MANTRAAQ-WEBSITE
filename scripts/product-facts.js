@@ -79,6 +79,11 @@ const FACTS = {
     pack: '/assets/images/packs/macaroni',
     packName: 'Singhara Macaroni',
     netWeight: '200 g pack shown',
+    // Cooking reel shown on the page; the pack QR code opens mantraaq.com/macaroni, which redirects here (see vercel.json)
+    video: {
+      instagram: 'https://www.instagram.com/reel/DfKdhAgMjNB/',
+      title: 'Singhara Macaroni, from pack to plate'
+    },
     claims: PACK_CLAIMS,
     ingredients: PASTA_INGREDIENTS,
     nutrition: PASTA_NUTRITION,

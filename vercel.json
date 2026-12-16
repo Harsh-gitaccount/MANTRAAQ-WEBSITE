@@ -18,6 +18,9 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/macaroni", "destination": "/products/singhara-pasta#watch", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/cart", "destination": "/index.html" },
     { "source": "/account", "destination": "/index.html" },

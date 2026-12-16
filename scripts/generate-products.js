@@ -218,6 +218,26 @@ function packSection(product, facts) {
 </section>`;
 }
 
+function videoSection(facts) {
+  if (!facts || !facts.video || !facts.video.instagram) return '';
+  const reel = facts.video.instagram.replace(/\/?$/, '/');
+  return `
+<section class="section watch" id="watch" aria-labelledby="watch-h">
+  <div class="wrap watch-grid">
+    <div class="watch-copy" data-reveal>
+      <span class="eyebrow">Watch it cooked</span>
+      <h2 id="watch-h" class="display-l">${esc(facts.video.title)}</h2>
+      <p>See how it cooks, start to finish. Then make it your way.</p>
+      <a class="watch-link" href="${esc(reel)}" target="_blank" rel="noopener">Watch on Instagram</a>
+    </div>
+    <div class="watch-frame" data-reveal style="--d:.1s">
+      <iframe src="${esc(reel)}embed/" title="${esc(facts.video.title)} (Instagram reel)" loading="lazy" allowfullscreen scrolling="no"></iframe>
+    </div>
+  </div>
+</section>
+`;
+}
+
 function generateProductHTML(product, allProducts) {
   const productUrl = `${SITE_URL}/products/${product.handle}`;
   const facts = factsFor(product.handle);
@@ -361,7 +381,7 @@ ${partials.nav()}
 </article>
 
 ${packSection(product, facts)}
-
+${videoSection(facts)}
 <section class="section reviews" aria-labelledby="reviews-h" data-reviews data-reviews-handle="${esc(product.handle)}" hidden>
   <div class="wrap" data-rail data-autoplay="5000">
     <div class="section-head">
