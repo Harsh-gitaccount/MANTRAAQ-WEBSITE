@@ -609,6 +609,8 @@ body.site {
 .story-intro h2 { color: var(--ivory); max-width: 14ch; margin-top: 14px; }
 .story-intro .lead { color: rgba(243, 236, 219, .72); margin-top: 20px; max-width: 44ch; }
 .story-credit { margin-top: 22px; font-family: var(--font-display); font-style: italic; font-size: 16px; color: var(--gold-2); max-width: 40ch; }
+.story-artist { margin-top: 10px; font-family: var(--font-brand); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); max-width: 44ch; }
+.story-artist em { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 15px; letter-spacing: 0; text-transform: none; }
 .story-hint {
   display: inline-flex; align-items: center; gap: 10px; margin-top: 30px;
   font-family: var(--font-brand); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-2);
