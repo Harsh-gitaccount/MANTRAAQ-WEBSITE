@@ -903,8 +903,8 @@ const Cart = {
   // Keep in step with the backend (createPaymentOrder in checkoutController.js)
   getShippingCharge() {
     const subtotal = this.getTotal();
-    if (subtotal < 499) {
-      return 70;
+    if (subtotal < 249) {
+      return 39;
     }
     return 0;
   },
@@ -1723,7 +1723,7 @@ const Cart = {
     if (totalEl) totalEl.textContent = `₹${finalTotal.toFixed(0)}`;
 
     if (promoEl) {
-      const threshold = 499;
+      const threshold = 249;
       if (subtotal < threshold) {
         const remaining = threshold - subtotal;
         promoEl.textContent = `Add ₹${remaining.toFixed(0)} more to get FREE Shipping!`;
@@ -1732,12 +1732,12 @@ const Cart = {
       }
     }
 
-    const pct = Math.min(100, (subtotal / 499) * 100);
+    const pct = Math.min(100, (subtotal / 249) * 100);
     if (fillEl) {
       fillEl.style.width = `${pct}%`;
     }
     if (promoWrapper) {
-      if (subtotal >= 499) {
+      if (subtotal >= 249) {
         promoWrapper.classList.add('free-unlocked');
       } else {
         promoWrapper.classList.remove('free-unlocked');
