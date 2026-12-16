@@ -13,7 +13,8 @@ import {
   Clock,
   X,
   CreditCard,
-  ExternalLink
+  ExternalLink,
+  FileText
 } from 'lucide-react';
 
 // Courier partners for dispatch. The last one used becomes the default.
@@ -215,6 +216,63 @@ export default function Orders() {
     } finally {
       setActionLoading({ ...actionLoading, [id]: false });
     }
+  };
+
+  // GST invoice (Zelorich eBill). Created automatically at payment (online) or dispatch (COD).
+  const handleCreateInvoice = async (id) => {
+    setActionLoading({ ...actionLoading, [id]: true });
+    try {
+      const res = await fetch(`${API_BASE}/admin/orders/${id}/invoice`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
+      });
+      const data = await res.json();
+      alert(data.success ? 'GST invoice created in eBill.' : `Invoice failed: ${data.message}`);
+      fetchOrders();
+    } catch (err) {
+      console.error('Error creating invoice:', err);
+      alert('Failed to connect to server.');
+    } finally {
+      setActionLoading({ ...actionLoading, [id]: false });
+    }
+  };
+
+  const renderInvoiceRow = (order) => {
+    const isCod = order.paymentId?.toLowerCase().startsWith('cod') || order.shippingAddress?.paymentMethod === 'COD';
+    const eligible = ['PAID', 'DISPATCHED', 'DELIVERED'].includes(order.status) || (order.status === 'PENDING' && isCod);
+    const inv = order.shippingAddress?.invoice;
+    if (!eligible && !inv) return null;
+    return (
+      <div className="flex items-center gap-2 text-slate-600 text-xs flex-wrap">
+        <FileText className="w-3.5 h-3.5 text-slate-400" />
+        <span className="font-semibold">GST Invoice:</span>
+        {inv?.status === 'CREATED' ? (
+          inv.pdfUrl ? (
+            <a href={inv.pdfUrl} target="_blank" rel="noopener noreferrer" className="text-maroon-700 font-semibold hover:underline inline-flex items-center gap-1">
+              {inv.invoiceNumber || 'View PDF'} <ExternalLink className="w-3 h-3" />
+            </a>
+          ) : (
+            <span className="text-leaf-700 font-semibold">{inv.invoiceNumber || 'Created'}</span>
+          )
+        ) : (
+          <>
+            <span className={inv?.status === 'FAILED' ? 'text-rose-600' : 'text-slate-400'} title={inv?.error || ''}>
+              {inv?.status === 'FAILED' ? 'Failed' : (isCod && order.status === 'PENDING' ? 'On dispatch' : 'Not yet')}
+            </span>
+            {eligible && (
+              <button
+                type="button"
+                onClick={() => handleCreateInvoice(order.id)}
+                disabled={actionLoading[order.id]}
+                className="text-[11px] text-maroon-700 hover:text-maroon-600 font-bold hover:underline"
+              >
+                {inv?.status === 'FAILED' ? 'Retry' : 'Create now'}
+              </button>
+            )}
+          </>
+        )}
+      </div>
+    );
   };
 
   const handleDeliver = async (id) => {
@@ -465,6 +523,7 @@ export default function Orders() {
                                 : `Online (${order.paymentId || 'PayU'})`}
                             </span>
                           </div>
+                          {renderInvoiceRow(order)}
                         </div>
                       </div>
 
