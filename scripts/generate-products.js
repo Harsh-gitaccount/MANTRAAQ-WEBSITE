@@ -239,7 +239,7 @@ function videoSection(facts) {
       </figure>`;
   }).join('');
   return `
-<section class="section watch" id="watch" aria-labelledby="watch-h">
+<section class="section watch${watch.reels.length > 1 ? ' watch--two' : ''}" id="watch" aria-labelledby="watch-h">
   <div class="wrap">
     <div class="watch-head" data-reveal>
       <span class="eyebrow">Watch it cooked</span>
