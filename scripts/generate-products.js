@@ -219,19 +219,35 @@ function packSection(product, facts) {
 }
 
 function videoSection(facts) {
-  if (!facts || !facts.video || !facts.video.instagram) return '';
-  const reel = facts.video.instagram.replace(/\/?$/, '/');
+  const watch = facts && facts.watch;
+  if (!watch || !watch.reels || !watch.reels.length) return '';
+  const chips = (watch.chips || []).map(c => `<li>${esc(c)}</li>`).join('');
+  const reels = watch.reels.map((r, i) => {
+    const url = r.instagram.replace(/\/?$/, '/');
+    const anchor = r.id ? ` id="${esc(r.id)}"` : '';
+    return `
+      <figure class="watch-reel"${anchor} data-reveal style="--d:${(0.1 + i * 0.1).toFixed(1)}s">
+        <div class="watch-frame">
+          <iframe src="${esc(url)}embed/" title="${esc(r.title)} (Instagram reel)" loading="lazy" allowfullscreen scrolling="no"></iframe>
+        </div>
+        <figcaption>
+          <span class="watch-tag">${esc(r.tag)}</span>
+          <strong>${esc(r.title)}</strong>
+          <span class="watch-by">Recipe by ${esc(r.creator)}</span>
+          <a class="watch-link" href="${esc(url)}" target="_blank" rel="noopener">Watch on Instagram</a>
+        </figcaption>
+      </figure>`;
+  }).join('');
   return `
 <section class="section watch" id="watch" aria-labelledby="watch-h">
-  <div class="wrap watch-grid">
-    <div class="watch-copy" data-reveal>
+  <div class="wrap">
+    <div class="watch-head" data-reveal>
       <span class="eyebrow">Watch it cooked</span>
-      <h2 id="watch-h" class="display-l">${esc(facts.video.title)}</h2>
-      <p>See how it cooks, start to finish. Then make it your way.</p>
-      <a class="watch-link" href="${esc(reel)}" target="_blank" rel="noopener">Watch on Instagram</a>
+      <h2 id="watch-h" class="display-l">${esc(watch.headline)}</h2>
+      <p class="watch-lead">${esc(watch.lead)}</p>
+      <ul class="watch-chips">${chips}</ul>
     </div>
-    <div class="watch-frame" data-reveal style="--d:.1s">
-      <iframe src="${esc(reel)}embed/" title="${esc(facts.video.title)} (Instagram reel)" loading="lazy" allowfullscreen scrolling="no"></iframe>
+    <div class="watch-reels${watch.reels.length > 1 ? ' watch-reels--two' : ''}">${reels}
     </div>
   </div>
 </section>

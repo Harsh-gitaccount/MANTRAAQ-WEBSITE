@@ -19,7 +19,10 @@
     }
   ],
   "redirects": [
-    { "source": "/macaroni", "destination": "/products/singhara-pasta#watch", "permanent": false }
+    {"source": "/macaroni", "destination": "/products/singhara-pasta#watch", "permanent": false},
+    {"source": "/fusilli", "destination": "/products/singhara-pasta#watch-fusilli", "permanent": false},
+    {"source": "/vermicelli", "destination": "/products/singhara-vermicell#watch", "permanent": false},
+    {"source": "/atta", "destination": "/products/singhara-atta#watch", "permanent": false}
   ],
   "rewrites": [
     { "source": "/cart", "destination": "/index.html" },

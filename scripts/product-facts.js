@@ -43,6 +43,15 @@ const FACTS = {
   'singhara-atta': {
     pack: '/assets/images/packs/atta',
     packName: 'Singhara Atta',
+    // Pack QR code opens mantraaq.com/atta, which redirects to #watch (see vercel.json)
+    watch: {
+      headline: 'Not just for vrat.',
+      lead: 'Soft singhara flour pancakes, straight from a Mithila kitchen. One ingredient, endless ways to cook it.',
+      chips: ['100% singhara', 'Gluten free', 'No wheat', 'Vrat friendly'],
+      reels: [
+        { tag: 'Atta', title: 'Singhara flour pancakes', creator: 'Manisha Priyadarshini', instagram: 'https://www.instagram.com/reel/DgRrTNsPFPZ/' }
+      ]
+    },
     netWeight: '200 g pack shown',
     claims: [...PACK_CLAIMS, 'No added preservatives'],
     ingredients: ['Water chestnut (singhara), nothing else'],
@@ -79,10 +88,15 @@ const FACTS = {
     pack: '/assets/images/packs/macaroni',
     packName: 'Singhara Macaroni',
     netWeight: '200 g pack shown',
-    // Cooking reel shown on the page; the pack QR code opens mantraaq.com/macaroni, which redirects here (see vercel.json)
-    video: {
-      instagram: 'https://www.instagram.com/reel/DfKdhAgMjNB/',
-      title: 'Singhara Macaroni, from pack to plate'
+    // "Watch it cooked" reels. Pack QR codes open mantraaq.com/macaroni and /fusilli, which redirect to these anchors (see vercel.json)
+    watch: {
+      headline: 'Pasta night, minus the maida.',
+      lead: 'Real home kitchens, real recipes. Watch singhara pasta go from pack to plate, then make it your way.',
+      chips: ['Cooks in 5 to 7 min', 'Gluten free', 'No maida', 'Vrat friendly'],
+      reels: [
+        { id: 'watch-macaroni', tag: 'Macaroni', title: 'Fasting-friendly singhara macaroni', creator: 'Cooking Pasion', instagram: 'https://www.instagram.com/reel/DfKdhAgMjNB/' },
+        { id: 'watch-fusilli', tag: 'Fusilli', title: 'Yummy cheese pasta', creator: 'Healthy Fusion with Aastha', instagram: 'https://www.instagram.com/reel/DgIIyH1Tzij/' }
+      ]
     },
     claims: PACK_CLAIMS,
     ingredients: PASTA_INGREDIENTS,
@@ -106,6 +120,15 @@ const FACTS = {
     pack: '/assets/images/packs/vermicelli',
     packName: 'Singhara Vermicelli',
     netWeight: '200 g pack shown',
+    // Pack QR code opens mantraaq.com/vermicelli, which redirects to #watch (see vercel.json)
+    watch: {
+      headline: 'Vermicelli upma, without the maida.',
+      lead: 'A savoury twist for busy mornings and fasting days alike. Roast, simmer, serve.',
+      chips: ['Roast 2 min, cook 5 to 7', 'Gluten free', 'No maida', 'Kheer or upma'],
+      reels: [
+        { tag: 'Vermicelli', title: 'Gluten-free singhara vermicelli upma', creator: 'Monika Priyadarshini', instagram: 'https://www.instagram.com/reel/DgAK3w9h9cC/' }
+      ]
+    },
     claims: PACK_CLAIMS,
     ingredients: PASTA_INGREDIENTS,
     nutrition: PASTA_NUTRITION,
