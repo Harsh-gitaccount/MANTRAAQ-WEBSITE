@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const prisma = require('../config/db');
 const { sendOrderDispatchedEmail, sendDeliveryConfirmationEmail, sendOrderCancellationEmail } = require('../utils/mailer');
 const { getAutoTrackingUrl, cleanTrackingUrl } = require('../utils/carriers');
+const { createInvoiceForOrder } = require('../utils/ebill');
 
 const PAYU_MERCHANT_KEY = process.env.PAYU_MERCHANT_KEY;
 const PAYU_MERCHANT_SALT = process.env.PAYU_MERCHANT_SALT;
@@ -396,6 +397,10 @@ exports.dispatchOrder = async (req, res) => {
         },
       },
     });
+
+    // COD orders get their GST invoice when they ship (online orders already
+    // got one at payment; createInvoiceForOrder skips those).
+    createInvoiceForOrder(updatedOrder.id);
 
     // Send dispatch email asynchronously
     if (typeof sendOrderDispatchedEmail === 'function') {
@@ -874,5 +879,26 @@ exports.updateOrderAddress = async (req, res) => {
   } catch (error) {
     console.error('Update order address error:', error);
     res.status(500).json({ success: false, message: 'Failed to update delivery address.' });
+  }
+};
+
+/**
+ * Create (or retry) the GST invoice in eBill for one order (Admin)
+ * POST /api/admin/orders/:id/invoice
+ */
+exports.createOrderInvoice = async (req, res) => {
+  try {
+    const result = await createInvoiceForOrder(req.params.id, { force: true });
+    if (result.ok) {
+      return res.status(200).json({ success: true, message: 'Invoice created.', invoice: result.invoice });
+    }
+    return res.status(result.error === 'Order not found.' ? 404 : 502).json({
+      success: false,
+      message: result.error || 'Invoice could not be created.',
+      invoice: result.invoice,
+    });
+  } catch (error) {
+    console.error('Create invoice error:', error);
+    res.status(500).json({ success: false, message: 'Failed to create invoice.' });
   }
 };

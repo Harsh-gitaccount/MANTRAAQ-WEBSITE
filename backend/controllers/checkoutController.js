@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const { validationResult } = require('express-validator');
 const prisma = require('../config/db');
 const { sendOrderConfirmationEmail } = require('../utils/mailer');
+const { createInvoiceForOrder } = require('../utils/ebill');
 
 // ─── PayU configuration ──────────────────────────────────────────────────────
 const PAYU_MERCHANT_KEY = process.env.PAYU_MERCHANT_KEY;
@@ -510,6 +511,9 @@ exports.verifyPayment = async (req, res) => {
       console.error('Confirmation email error:', err),
     );
 
+    // GST invoice in eBill (runs in the background, never blocks the customer)
+    createInvoiceForOrder(updatedOrder.id);
+
     res.status(200).json({
       success: true,
       message: 'Payment verified and order confirmed.',
@@ -610,6 +614,9 @@ exports.payuSuccess = async (req, res) => {
       sendOrderConfirmationEmail(updatedOrder).catch((err) =>
         console.error('Confirmation email error:', err),
       );
+
+      // GST invoice in eBill (runs in the background, never blocks the customer)
+      createInvoiceForOrder(updatedOrder.id);
     }
 
     res.redirect(`${clientUrl}/index.html?order=success&id=${order.id}`);
