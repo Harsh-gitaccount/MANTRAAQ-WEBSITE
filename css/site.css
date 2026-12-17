@@ -167,6 +167,9 @@ body.site {
 .nav-strip-track { display: flex; width: max-content; height: calc(100% - 7px); align-items: center; animation: marquee 38s linear infinite; }
 .nav-strip-track span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap; }
 .nav-strip-track span::after { content: '❖'; color: var(--gold-2); font-size: 10px; }
+.nav-strip-track .strip-offer { color: var(--gold-2); }
+.strip-offer i { font-style: inherit; }
+.nav-strip-track .strip-offer b { font-weight: 700; color: var(--ivory); border: 1px dashed var(--gold-2); border-radius: 3px; padding: 1px 6px; margin: 0 2px; }
 .site .nav-bar.nav-scrolled .nav-strip { height: 0; opacity: 0; }
 
 .site .nav-inner {
@@ -382,6 +385,8 @@ body.site {
   font-family: var(--font-display); font-style: italic; font-size: clamp(24px, 3vw, 40px); font-weight: 400;
 }
 .band-track span::after { content: '❖'; font-style: normal; font-size: .45em; color: var(--gold-2); }
+.band-track .strip-offer { color: var(--gold-2); }
+.band-track .strip-offer b { font-family: var(--font-brand); font-style: normal; font-weight: 700; font-size: .62em; letter-spacing: .08em; color: var(--ivory); border: 2px dashed var(--gold-2); border-radius: 6px; padding: .2em .5em; margin-left: .3em; }
 .band:hover .band-track { animation-play-state: paused; }
 @media (max-width: 640px) {
   .band { padding: 13px 0; border-block-width: 4px; }
