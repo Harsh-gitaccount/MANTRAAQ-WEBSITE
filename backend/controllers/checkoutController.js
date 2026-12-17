@@ -22,6 +22,11 @@ if (!PAYU_MERCHANT_SALT || PAYU_MERCHANT_SALT === 'YOUR_LIVE_MERCHANT_SALT_V1') 
 // coupon list. MAQ- is the one to use; PVT- still works for older codes.
 const PRIVATE_COUPON_PREFIXES = ['MAQ-', 'PVT-'];
 
+// Individual codes kept off the public list (site banners and the cart's
+// Available Coupons) but still valid when typed at checkout.
+// FARMERS30 is the Instagram-only code, so its orders show where they came from.
+const PRIVATE_COUPON_CODES = ['FARMERS30'];
+
 /**
  * Validate a coupon record against the given order amount.
  * Returns { valid, reason?, coupon?, discountAmount? }
@@ -924,6 +929,7 @@ exports.getActiveCoupons = async (req, res) => {
     const activeCoupons = coupons.filter(c => {
       const code = c.code.toUpperCase();
       if (PRIVATE_COUPON_PREFIXES.some(prefix => code.startsWith(prefix))) return false;
+      if (PRIVATE_COUPON_CODES.includes(code)) return false;
       return c.maxUses === null || c.usedCount < c.maxUses;
     });
 
