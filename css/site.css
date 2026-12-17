@@ -169,7 +169,7 @@ body.site {
 .nav-strip-track span::after { content: '❖'; color: var(--gold-2); font-size: 10px; }
 .nav-strip-track .strip-offer { color: var(--gold-2); }
 .strip-offer i { font-style: inherit; }
-.nav-strip-track .strip-offer b { font-weight: 700; color: var(--ivory); border: 1px dashed var(--gold-2); border-radius: 3px; padding: 1px 6px; margin: 0 2px; }
+.nav-strip-track .strip-offer b { font-weight: 700; color: var(--ivory); }
 .site .nav-bar.nav-scrolled .nav-strip { height: 0; opacity: 0; }
 
 .site .nav-inner {

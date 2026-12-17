@@ -162,8 +162,9 @@
   // Coupons come from the same list the cart shows (GET /checkout/active-coupons),
   // so an expired, used-up or switched-off coupon drops out of the strips too.
   // If the list can't be loaded, the strips stay as they are.
-  const COUPON_CACHE_KEY = 'maq_strip_coupons';
-  const COUPON_CACHE_MS = 10 * 60 * 1000;
+  // Bump the key when the list's shape or rules change, so old cached lists are ignored.
+  const COUPON_CACHE_KEY = 'maq_strip_coupons_v2';
+  const COUPON_CACHE_MS = 5 * 60 * 1000;
   const rupees = n => '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 0 });
 
   function loadStripCoupons() {
@@ -250,17 +251,19 @@
       const offers = Array.from(deals.values())
         // Easiest to reach first, so the lowest minimum order leads
         .sort((a, b) => (Number(a.minOrderAmount) || 0) - (Number(b.minOrderAmount) || 0))
-        .slice(0, 3)
         // Brand-named codes (MANTRAAQ...) read first when two codes share a deal
         .map(d => Object.assign(d, { codes: d.codes.sort((a, b) => b.startsWith('MANTRAAQ') - a.startsWith('MANTRAAQ')) }))
         .map(offerLines);
       if (!offers.length) return;
+      // The small top strip takes the two easiest offers, spaced out so the
+      // shipping and dispatch messages keep their room; the big band takes three.
+      const stripOffers = offers.slice(0, 2);
       if (strip) {
-        addOffers(strip, offers, 'strip', [0, 1, 2]);
+        addOffers(strip, stripOffers, 'strip', [0, 2]);
         const sr = $('.nav-strip .sr-only');
-        if (sr) sr.textContent += ' ' + offers.map(o => offerText(o, 'strip') + '.').join(' ');
+        if (sr) sr.textContent += ' ' + stripOffers.map(o => offerText(o, 'strip') + '.').join(' ');
       }
-      if (band) addOffers(band, offers, 'band', [1, 3, 5]);
+      if (band) addOffers(band, offers.slice(0, 3), 'band', [1, 3, 5]);
     }).catch(() => { /* offers are optional */ });
   }
 
