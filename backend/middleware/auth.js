@@ -2,7 +2,7 @@ const jwt = require('jsonwebtoken');
 const prisma = require('../config/db');
 
 /**
- * Protect route — Verify JWT cookie or Bearer token
+ * Protect route - Verify JWT cookie or Bearer token
  */
 const protect = async (req, res, next) => {
   let token;
@@ -63,7 +63,7 @@ const restrictTo = (...roles) => {
 };
 
 /**
- * Optional protect — Sets req.user if token exists, continues regardless
+ * Optional protect - Sets req.user if token exists, continues regardless
  */
 const optionalProtect = async (req, res, next) => {
   let token;

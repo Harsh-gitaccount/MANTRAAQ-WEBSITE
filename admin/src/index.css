@@ -14,7 +14,7 @@
   --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
 
-  /* Brand primary — buttons, links, focus states, active tabs. */
+  /* Brand primary - buttons, links, focus states, active tabs. */
   --color-maroon-50: #fcf4f4;
   --color-maroon-100: #f8e5e6;
   --color-maroon-200: #f0c9cc;
@@ -27,7 +27,7 @@
   --color-maroon-900: #3a0a13; /* maroon-deep */
   --color-maroon-950: #24060c;
 
-  /* Leaf green — success / paid / active / in-stock states only, so staff can
+  /* Leaf green - success / paid / active / in-stock states only, so staff can
      still tell "done" from "primary action" and from errors at a glance. */
   --color-leaf-50: #f3f6f1;
   --color-leaf-100: #e3eadf;
@@ -41,7 +41,7 @@
   --color-leaf-900: #1e2b1b;
   --color-leaf-950: #10180e;
 
-  /* Gold — accents on dark surfaces (sidebar, login). */
+  /* Gold - accents on dark surfaces (sidebar, login). */
   --color-gold-50: #fbf6ea;
   --color-gold-100: #f6ebd0;
   --color-gold-200: #eedaa8;

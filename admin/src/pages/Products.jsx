@@ -418,7 +418,7 @@ export default function Products() {
                           );
                         })}
                         {(!product.tags || product.tags.length === 0) && (
-                          <span className="text-xs text-slate-300">—</span>
+                          <span className="text-xs text-slate-300">-</span>
                         )}
                       </div>
                     </td>
@@ -549,7 +549,7 @@ export default function Products() {
                         : 'bg-slate-50 border-slate-200 text-slate-500'
                     }`}
                   >
-                    <span>{isActive ? 'Active — Live on storefront' : 'Draft — Hidden from customers'}</span>
+                    <span>{isActive ? 'Active (live on storefront)' : 'Draft (hidden from customers)'}</span>
                     {isActive ? <ToggleRight className="w-5 h-5 text-leaf-600" /> : <ToggleLeft className="w-5 h-5 text-slate-400" />}
                   </button>
                 </div>

@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     // ════════════════════════════════════
-// HERO — CINEMATIC INIT
+// HERO - CINEMATIC INIT
 // ════════════════════════════════════
 
 // 1. Trigger entrance animations
@@ -78,7 +78,7 @@ if (window.innerWidth > 768) {
 
 // ════════════════════════════════════
 /* ════════════════════════════════════════
-   ABOUT — MANTRAAQ FINAL JS
+   ABOUT - MANTRAAQ FINAL JS
    Fixes: no FOUC, auto-rotate, no counters
 ════════════════════════════════════════ */
 (function initAbout() {
@@ -100,7 +100,7 @@ if (window.innerWidth > 768) {
   }
 
   /* ─────────────────────────────────────
-     2. HOOK TEXT — NO FOUC
+     2. HOOK TEXT - NO FOUC
      Text is already visible in HTML/CSS.
      We only START the cycle AFTER a delay.
      No initial hide/show = no flash.
@@ -145,7 +145,7 @@ if (window.innerWidth > 768) {
   }
 
   /* ─────────────────────────────────────
-     3. PHOTO DECK — AUTO ROTATE + DOTS
+     3. PHOTO DECK - AUTO ROTATE + DOTS
   ───────────────────────────────────── */
   const deck   = document.getElementById('photoDeck');
   const cards  = deck  ? deck.querySelectorAll('.pd-card')   : [];
@@ -214,7 +214,7 @@ if (window.innerWidth > 768) {
     goToCard(0);
     startAutoRotate();
 
-    // Dot click — manual override
+    // Dot click - manual override
     dots.forEach((dot, i) => {
       dot.addEventListener('click', () => {
         clearInterval(rotateTimer);
@@ -233,7 +233,7 @@ if (window.innerWidth > 768) {
     }
   }
    /* ─────────────────────────────────────
-     10. COMMUNITY PERKS — STAGGER REVEAL
+     10. COMMUNITY PERKS - STAGGER REVEAL
   ───────────────────────────────────── */
   const commSection = document.querySelector('.comm-section');
   if (commSection) {
@@ -267,7 +267,7 @@ if (window.innerWidth > 768) {
   }
 
   /* ─────────────────────────────────────
-     11. QR CARD — 3D TILT ON HOVER
+     11. QR CARD - 3D TILT ON HOVER
   ───────────────────────────────────── */
   const qrCard = document.querySelector('.comm-qr-card');
   if (qrCard && !isMobile()) {
@@ -291,7 +291,7 @@ if (window.innerWidth > 768) {
   }
 
   /* ─────────────────────────────────────
-     12. MISSION ITEMS — STAGGER
+     12. MISSION ITEMS - STAGGER
   ───────────────────────────────────── */
   const missionCard = document.querySelector('.comm-mission-card');
   if (missionCard) {
@@ -318,7 +318,7 @@ if (window.innerWidth > 768) {
 
   /* ─────────────────────────────────────
      4. STORY PANELS DRIVE PHOTO DECK
-     Desktop only — scroll activates panels
+     Desktop only - scroll activates panels
   ───────────────────────────────────── */
   const panels = document.querySelectorAll('.story-panel');
 
@@ -439,7 +439,7 @@ if (window.innerWidth > 768) {
 })();
 
 /* ════════════════════════════════════════
-   CERTIFICATIONS JS — Minimal & Clean
+   CERTIFICATIONS JS - Minimal & Clean
 ════════════════════════════════════════ */
 (function initCerts() {
 
@@ -473,7 +473,7 @@ if (window.innerWidth > 768) {
   }
 
   /* ── 3. TILE HOVER: subtle logo lift already in CSS ── */
-  /* ── No tilt, no glow cursor — keeping it clean ── */
+  /* ── No tilt, no glow cursor - keeping it clean ── */
 
 })();
 
@@ -502,7 +502,7 @@ if (window.innerWidth > 768) {
     const co = new IntersectionObserver((entries) => {
       if (!entries[0].isIntersecting) return;
 
-      // Animate all counters — ev-float-num and ev-ms-num
+      // Animate all counters - ev-float-num and ev-ms-num
       const counters = evSection.querySelectorAll(
         '[data-target]'
       );
@@ -654,7 +654,7 @@ if (window.innerWidth > 768) {
     });
 
     /* ════════════════════════════════════════
-   CONTACT JS — MantraAQ FINAL
+   CONTACT JS - MantraAQ FINAL
    Formspree: https://formspree.io/f/movlloyl
 ════════════════════════════════════════ */
 (function initContact() {
@@ -840,7 +840,7 @@ if (window.innerWidth > 768) {
 })();
 
 /* ════════════════════════════════════════
-   FOOTER JS — MantraAQ
+   FOOTER JS - MantraAQ
 ════════════════════════════════════════ */
 (function initFooter() {
 
@@ -866,7 +866,7 @@ if (window.innerWidth > 768) {
 
 })();
 /* ════════════════════════════════════════
-   IMPACT SECTION JS — MantraAQ
+   IMPACT SECTION JS - MantraAQ
 ════════════════════════════════════════ */
 (function initImpact() {
 
@@ -951,7 +951,7 @@ if (window.innerWidth > 768) {
 
  
     /* ════════════════════════════════════════
-   NEWSLETTER — FINAL FIXED
+   NEWSLETTER - FINAL FIXED
 ════════════════════════════════════════ */
 (function () {
 
@@ -1050,7 +1050,7 @@ if (window.innerWidth > 768) {
 
     const email = input.value.trim();
 
-    /* Validation — hard stop */
+    /* Validation - hard stop */
     if (!email) {
       showStatus('⚠️ Please enter your email address.', 'err');
       input.focus();
@@ -1124,7 +1124,7 @@ if (window.innerWidth > 768) {
 
 
 /* ════════════════════════════════════════
-   NAVBAR JS — MantraAQ FINAL
+   NAVBAR JS - MantraAQ FINAL
 ════════════════════════════════════════ */
 (function initNav() {
 
@@ -1195,7 +1195,7 @@ if (window.innerWidth > 768) {
     });
   });
 
-  /* ── 6. ACTIVE LINK highlight on scroll — FIXED ── */
+  /* ── 6. ACTIVE LINK highlight on scroll - FIXED ── */
   const sections = ['home', 'about-us', 'products', 'contact'];
   const allLinks = document.querySelectorAll('[data-nav], [data-nav-mob]');
 

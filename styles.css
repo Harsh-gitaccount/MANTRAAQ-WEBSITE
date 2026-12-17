@@ -22,7 +22,7 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════
-   HERO — WORLD CLASS REBUILD
+   HERO - WORLD CLASS REBUILD
    Font: Playfair Display (heading) + Inter (body)
 ═══════════════════════════════════════════════════ */
 
@@ -554,7 +554,7 @@ body {
 }
 
 /* ══════════════════════════════════════════
-   LOADED STATE — triggers all animations
+   LOADED STATE - triggers all animations
 ══════════════════════════════════════════ */
 .hero-section.loaded .hero-badge {
   opacity: 1; transform: translateX(0);
@@ -801,7 +801,7 @@ body {
   .hero-scroll-cue { display: none !important; }
 
   /* ══════════════════════════════
-     STATS BAR — FULL REBUILD
+     STATS BAR - FULL REBUILD
      Flows at bottom, not absolute
   ══════════════════════════════ */
   .hero-statsbar {
@@ -811,7 +811,7 @@ body {
     left: auto !important;
     right: auto !important;
 
-    /* Force visible — bypass JS loaded class */
+    /* Force visible - bypass JS loaded class */
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -1322,7 +1322,7 @@ nav {
 }
 
 /* ════════════════════════════════════════
-   FOOTER — MANTRAAQ
+   FOOTER - MANTRAAQ
    Design: Full editorial dark
    No grey. No blue. No pipe separators.
 ════════════════════════════════════════ */
@@ -2174,7 +2174,7 @@ nav {
 }
 
 /* =========================================
-   ABOUT — MANTRAAQ FINAL
+   ABOUT - MANTRAAQ FINAL
    No counters. Clean. World-class.
 ========================================= */
 
@@ -2229,7 +2229,7 @@ nav {
 
 
 /* ══════════════════════════════
-   PART 1 — HOOK
+   PART 1 - HOOK
 ══════════════════════════════ */
 .about-hook {
   position: relative;
@@ -2315,7 +2315,7 @@ nav {
   max-width: 920px; width: 100%;
 }
 
-/* ── HOOK TITLE — FOUC fix ──
+/* ── HOOK TITLE - FOUC fix ──
    Text is VISIBLE by default via CSS.
    JS adds animations AFTER load.
    No flash possible.
@@ -2327,17 +2327,17 @@ nav {
 .ht-row { display: block; line-height: 1.15; overflow: hidden; }
 .ht-row-sub { margin-top: 8px; }
 
-/* Static — visible immediately */
+/* Static - visible immediately */
 .ht-static {
   display: inline-block;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(2.2rem, 5.5vw, 5rem);
   font-weight: 900;
   color: #111827;
-  /* Visible by default — JS adds animation class later */
+  /* Visible by default - JS adds animation class later */
 }
 
-/* Cycle — visible immediately, gradient text */
+/* Cycle - visible immediately, gradient text */
 .ht-cycle {
   display: inline-block;
   font-family: 'Playfair Display', Georgia, serif;
@@ -2351,7 +2351,7 @@ nav {
   /* Visible by default */
 }
 
-/* Sub — visible immediately */
+/* Sub - visible immediately */
 .ht-sub {
   display: inline-block;
   font-family: 'Inter', sans-serif;
@@ -2426,7 +2426,7 @@ nav {
 
 
 /* ══════════════════════════════
-   PART 2 — STORY
+   PART 2 - STORY
 ══════════════════════════════ */
 .about-story-section { padding: 0; background: #fff; }
 .story-wrap {
@@ -2495,7 +2495,7 @@ nav {
   height: 540px;
 }
 
-/* All 3 cards — stacked, all visible */
+/* All 3 cards - stacked, all visible */
 .pd-card {
   position: absolute; inset: 0;
   border-radius: 24px; overflow: hidden;
@@ -2575,7 +2575,7 @@ nav {
 }
 
 /* ══════════════════════════════
-   PART 7 — ABOUT DEEP + COMMUNITY
+   PART 7 - ABOUT DEEP + COMMUNITY
 ══════════════════════════════ */
 .comm-section {
   position: relative;
@@ -2632,7 +2632,7 @@ nav {
 }
 
 /* ══════════════════════════════
-   BLOCK A — WHO WE ARE
+   BLOCK A - WHO WE ARE
 ══════════════════════════════ */
 .comm-hero-block {
   display: grid;
@@ -2862,7 +2862,7 @@ nav {
 }
 
 /* ══════════════════════════════
-   BLOCK B — COMMUNITY
+   BLOCK B - COMMUNITY
 ══════════════════════════════ */
 .comm-inner {
   display: grid;
@@ -3066,7 +3066,7 @@ nav {
 
 
 /* ══════════════════════════════
-   PART 3 — HEALTH CARDS
+   PART 3 - HEALTH CARDS
 ══════════════════════════════ */
 .health-section {
   position: relative; background: #060e09;
@@ -3203,7 +3203,7 @@ nav {
 
 
 /* ══════════════════════════════
-   PART 4 — JOURNEY
+   PART 4 - JOURNEY
 ══════════════════════════════ */
 .journey-section {
   background: #fff; padding: 110px 48px;
@@ -3271,7 +3271,7 @@ nav {
 
 
 /* ══════════════════════════════
-   PART 5 — DIFFERENCE
+   PART 5 - DIFFERENCE
 ══════════════════════════════ */
 .diff-section {
   background: linear-gradient(180deg, #f9fafb, #fff);
@@ -3336,7 +3336,7 @@ nav {
 
 
 /* ══════════════════════════════
-   PART 6 — CTA
+   PART 6 - CTA
 ══════════════════════════════ */
 .about-cta {
   position: relative; background: #030d06;
@@ -3466,7 +3466,7 @@ nav {
   .story-right { position: static; }
   .story-panel { opacity: 1 !important; transform: none !important; }
 
-  /* Mobile photo deck — flat single card, dots switch */
+  /* Mobile photo deck - flat single card, dots switch */
   .photo-deck { height: 280px; }
   .pd-card {
     transition: opacity 0.5s ease, transform 0.5s ease !important;
@@ -3514,14 +3514,14 @@ nav {
 
 
 /* ════════════════════════════════════════
-   EVENT HIGHLIGHTS — MANTRAAQ
+   EVENT HIGHLIGHTS - MANTRAAQ
    Concept: Cinematic editorial memoir
-   — warm off-white, ink black, accent green
+   - warm off-white, ink black, accent green
 ════════════════════════════════════════ */
 
 .ev {
   position: relative;
-  background: #f7f4ef;  /* warm off-white — completely different from every other section */
+  background: #f7f4ef;  /* warm off-white - completely different from every other section */
   padding: 96px 40px 0;
   overflow: hidden;
   font-family: 'Inter', sans-serif;
@@ -3612,7 +3612,7 @@ nav {
 
 
 /* ══════════════════════════════
-   BODY — ASYMMETRIC LAYOUT
+   BODY - ASYMMETRIC LAYOUT
 ══════════════════════════════ */
 .ev-body {
   display: grid;
@@ -3882,7 +3882,7 @@ nav {
   color: #10b981;
 }
 
-/* CTA button — ink style, not green pill */
+/* CTA button - ink style, not green pill */
 .ev-cta {
   display: inline-flex;
   align-items: center;
@@ -4001,7 +4001,7 @@ nav {
 }
 
 /* ════════════════════════════════════════
-   CERTIFICATIONS — MANTRAAQ
+   CERTIFICATIONS - MANTRAAQ
    Compact · Uniform · Elegant · No badges
 ════════════════════════════════════════ */
 
@@ -4336,7 +4336,7 @@ nav {
 }
 
 /* ════════════════════════════════════════
-   IMPACT + TRACTION — MANTRAAQ
+   IMPACT + TRACTION - MANTRAAQ
    Design: Deep forest dark · Editorial
    No white cards. No blue/orange/purple.
    Uniform green accent system.
@@ -4706,7 +4706,7 @@ nav {
 }
 
 /* ════════════════════════════════════════
-   NAVBAR — MANTRAAQ
+   NAVBAR - MANTRAAQ
    Transparent → frosted dark on scroll
    Consistent with site green system
 ════════════════════════════════════════ */
@@ -4731,7 +4731,7 @@ nav {
     box-shadow   0.45s ease;
 }
 
-/* Scrolled state — added via JS */
+/* Scrolled state - added via JS */
 .nav-bar.nav-scrolled {
   background: rgba(2, 11, 5, 0.88);
   border-bottom-color: rgba(16,185,129,0.1);
@@ -5016,7 +5016,7 @@ nav {
 }
 
 /* ════════════════════════════════════════
-   NEWSLETTER — MANTRAAQ
+   NEWSLETTER - MANTRAAQ
    Concept: Dark luxury · Typographic · Clean
    No blue. No orange. No icon grid.
    No white card box. Completely new.
@@ -5028,7 +5028,7 @@ nav {
   overflow: hidden;
   font-family: 'Inter', sans-serif;
   padding: 0 0 0;
-  /* No top/bottom padding — tape and wrap handle spacing */
+  /* No top/bottom padding - tape and wrap handle spacing */
 }
 
 /* ── AMBIENT BG ── */
@@ -5133,7 +5133,7 @@ nav {
 }
 .nl-title-em {
   font-style: italic;
-  /* Outlined text — very rare, very elegant */
+  /* Outlined text - very rare, very elegant */
   -webkit-text-stroke: 2px #10b981;
   color: transparent;
   display: block;
@@ -5462,7 +5462,7 @@ nav {
 
 
 /* ════════════════════════════════════════
-   CONTACT — MANTRAAQ
+   CONTACT - MANTRAAQ
    Design: Split panel · editorial dark
    Left: deep forest · Right: lighter card
 ════════════════════════════════════════ */

@@ -183,7 +183,7 @@ export default function SalesFunnel() {
                         <td className="py-2.5 font-medium text-slate-800 capitalize">{p.handle.replace(/-/g, ' ')}</td>
                         <td className="py-2.5 text-right">{p.views}</td>
                         <td className="py-2.5 text-right">{p.addedToCart}</td>
-                        <td className="py-2.5 text-right text-slate-500">{p.views ? `${pct(p.addedToCart, p.views)}%` : '–'}</td>
+                        <td className="py-2.5 text-right text-slate-500">{p.views ? `${pct(p.addedToCart, p.views)}%` : '-'}</td>
                       </tr>
                     ))}
                   </tbody>
