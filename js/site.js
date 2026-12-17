@@ -158,6 +158,91 @@
     });
   }
 
+  /* ── 3b. Live coupon offers in the moving strips ─────────────── */
+  // Coupons come from the same list the cart shows (GET /checkout/active-coupons),
+  // so an expired, used-up or switched-off coupon drops out of the strips too.
+  // If the list can't be loaded, the strips stay as they are.
+  const COUPON_CACHE_KEY = 'maq_strip_coupons';
+  const COUPON_CACHE_MS = 10 * 60 * 1000;
+  const rupees = n => '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+
+  function loadStripCoupons() {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(COUPON_CACHE_KEY) || 'null');
+      if (cached && Date.now() - cached.at < COUPON_CACHE_MS) return Promise.resolve(cached.coupons);
+    } catch (e) { /* storage blocked: fetch instead */ }
+    const api = window.MantraaqAPI;
+    if (!api || !api.fetchActiveCoupons) return Promise.resolve([]);
+    return api.fetchActiveCoupons().then(coupons => {
+      try { sessionStorage.setItem(COUPON_CACHE_KEY, JSON.stringify({ at: Date.now(), coupons: coupons || [] })); } catch (e) { /* ignore */ }
+      return coupons || [];
+    });
+  }
+
+  // Short offer lines: the top strip is small caps, the green band is large italic.
+  function offerLines(c) {
+    const code = String(c.code).toUpperCase();
+    const off = c.discountType === 'PERCENTAGE' ? `${Number(c.discountValue)}% off` : `${rupees(c.discountValue)} off`;
+    const hasMin = Number(c.minOrderAmount) > 0;
+    const min = hasMin ? ` above ${rupees(c.minOrderAmount)}` : '';
+    const onOrders = hasMin ? ` orders${min}` : ' any order';
+    if (code === 'WELCOME75') {
+      return { code, strip: [`First order? Use `, ` for ${off}${onOrders}`], band: [`First order? ${off} with `, ''] };
+    }
+    return { code, strip: [`Use `, ` for ${off}${onOrders}`], band: [`${off}${min} with `, ''] };
+  }
+
+  function offerSpan(parts, code) {
+    const span = document.createElement('span');
+    span.className = 'strip-offer';
+    const text = document.createElement('i');
+    const b = document.createElement('b');
+    b.textContent = code;
+    text.append(parts[0], b, parts[1]);
+    span.append(text);
+    return span;
+  }
+
+  // Each track holds its items twice so the loop is seamless: rebuild both halves
+  // with the offers slotted in, then stretch the animation so the speed stays the same.
+  function addOffers(track, offers, kind, slots) {
+    const items = Array.from(track.children);
+    if (items.length < 2 || track.dataset.offers) return;
+    track.dataset.offers = '1';
+    const base = items.slice(0, items.length / 2);
+    const before = track.scrollWidth;
+    const half = [];
+    base.forEach((el, i) => {
+      half.push(el.cloneNode(true));
+      const at = slots.indexOf(i);
+      if (at > -1 && offers[at]) half.push(offerSpan(offers[at][kind], offers[at].code));
+    });
+    track.replaceChildren(...half, ...half.map(el => el.cloneNode(true)));
+    const secs = parseFloat(getComputedStyle(track).animationDuration) || 0;
+    if (secs && before) track.style.animationDuration = (secs * track.scrollWidth / before).toFixed(1) + 's';
+  }
+
+  function initCouponStrips() {
+    const strip = $('.nav-strip-track');
+    const band = $('.band-track');
+    if (!strip && !band) return;
+    loadStripCoupons().then(list => {
+      const now = Date.now();
+      const offers = (list || [])
+        .filter(c => c && c.code && Number(c.discountValue) > 0 && (!c.expiresAt || new Date(c.expiresAt).getTime() > now))
+        .sort((a, b) => Number(b.discountValue) - Number(a.discountValue))
+        .slice(0, 2)
+        .map(offerLines);
+      if (!offers.length) return;
+      if (strip) {
+        addOffers(strip, offers, 'strip', [0, 2]);
+        const sr = $('.nav-strip .sr-only');
+        if (sr) sr.textContent += ' ' + offers.map(o => o.strip.join(o.code) + '.').join(' ');
+      }
+      if (band) addOffers(band, offers, 'band', [1, 4]);
+    }).catch(() => { /* offers are optional */ });
+  }
+
   /* ── 4. Horizontal rails (products, recipes, reviews) ────────── */
   const arrow = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${d}"/></svg>`;
 
@@ -444,6 +529,7 @@
     initReveal();
     initHero();
     initBand();
+    initCouponStrips();
     initRails();
     initStory();
     initParallax();
