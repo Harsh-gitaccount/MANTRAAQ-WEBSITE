@@ -913,7 +913,7 @@ const Cart = {
     const subtotal = this.getTotal();
     const paymentMethod = this.getSelectedPaymentMethod();
     if (paymentMethod === 'COD' && subtotal < 299) {
-      return 40;
+      return 29;
     }
     return 0;
   },
@@ -1082,7 +1082,7 @@ const Cart = {
                       </label>
                     </div>
                     <div id="codWarningMsg" style="background:#fbf5e6; border:1px solid #f3e6c4; border-radius:6px; padding:8px 12px; font-size:11.5px; color:#6c1121; font-weight:600; display:none; margin-top:8px; text-align:center;">
-                      💡 Save ₹39 by paying online!
+                      💡 Save ₹29 by paying online!
                     </div>
                   </div>
 
@@ -1458,7 +1458,8 @@ const Cart = {
     // Online Savings Callout
     if (codWarning) {
       const isCod = this.getSelectedPaymentMethod() === 'COD';
-      if (isCod && subtotal < 299) {
+      if (isCod && cod > 0) {
+        codWarning.textContent = `💡 Save ₹${cod.toFixed(0)} by paying online!`;
         codWarning.style.display = 'block';
       } else {
         codWarning.style.display = 'none';
