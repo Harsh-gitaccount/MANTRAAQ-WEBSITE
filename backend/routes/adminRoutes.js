@@ -68,6 +68,8 @@ router.put('/orders/:id/deliver', orderController.deliverOrder);
 router.put('/orders/:id/cancel', orderController.adminCancelOrder);
 router.put('/orders/:id/address', orderController.updateOrderAddress);
 router.post('/orders/:id/invoice', orderController.createOrderInvoice);
+router.get('/orders/:id/invoice.pdf', orderController.downloadOrderInvoice);
+router.get('/invoices/export', orderController.exportInvoices);
 
 // ─── Customer Management ────────────────────────────────────
 router.get('/customers', orderController.getCustomers);

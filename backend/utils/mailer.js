@@ -70,7 +70,8 @@ const wrapTemplate = (title, bodyContent) => {
 
 // ─── Send Mail Helper ───────────────────────────────────────
 
-const sendMail = async (to, subject, html, text) => {
+// attachments: optional [{ filename, content: Buffer }]
+const sendMail = async (to, subject, html, text, attachments) => {
   try {
     const activeBrevoKey = process.env.BREVO_API_KEY || process.env.mantraaq || process.env.BREVO_KEY;
 
@@ -106,7 +107,10 @@ const sendMail = async (to, subject, html, text) => {
           to: recipients,
           subject,
           htmlContent: html,
-          textContent: text || subject
+          textContent: text || subject,
+          ...(attachments && attachments.length
+            ? { attachment: attachments.map((a) => ({ name: a.filename, content: a.content.toString('base64') })) }
+            : {}),
         })
       });
 
@@ -127,6 +131,7 @@ const sendMail = async (to, subject, html, text) => {
       subject,
       html,
       text: text || subject,
+      ...(attachments && attachments.length ? { attachments } : {}),
     });
     console.log(`📧 Email sent via SMTP: ${subject} -> ${to} (${info.messageId})`);
     return info;
@@ -653,6 +658,32 @@ ${trackingUrl ? `                <tr>
 
 // ─── Delivery Confirmation Email ────────────────────────────
 
+// ─── GST Invoice Email (PDF attached) ───────────────────────
+
+const sendInvoiceEmail = async (order, pdfBuffer) => {
+  const email = order.shippingAddress?.email;
+  const inv = order.shippingAddress?.gstInvoice;
+  if (!email || !inv) return null;
+
+  const customerName = order.shippingAddress?.name || 'Customer';
+  const orderNumber = order.id.slice(0, 8).toUpperCase();
+  const fileName = `MantraAQ-Invoice-${inv.number.replace(/\//g, '-')}.pdf`;
+
+  const template = wrapTemplate(`Your GST invoice ${inv.number}`, `
+    <h2 style="margin:0 0 12px;color:#2b1a1c;font-size:20px;">Your GST invoice</h2>
+    <p style="color:#4a3b36;font-size:14px;line-height:1.6;">Hi ${customerName},</p>
+    <p style="color:#4a3b36;font-size:14px;line-height:1.6;">
+      Your tax invoice <strong>${inv.number}</strong> for order <strong>#${orderNumber}</strong>
+      (₹${Number(inv.totals.total).toFixed(2)}) is attached to this email as a PDF.
+    </p>
+    <p style="color:#7a6a63;font-size:13px;line-height:1.6;">Please keep it for your records. Thank you for choosing MantraAQ!</p>
+  `);
+
+  return sendMail(email, `Your MantraAQ GST invoice ${inv.number} (Order #${orderNumber})`, template.html,
+    `Hi ${customerName}, your GST invoice ${inv.number} for order #${orderNumber} is attached.`,
+    [{ filename: fileName, content: pdfBuffer }]);
+};
+
 const sendDeliveryConfirmationEmail = async (order) => {
   const email = order.shippingAddress?.email;
   if (!email) return null;
@@ -1036,6 +1067,7 @@ const sendNewsletterWelcomeEmail = async (email) => {
 };
 
 module.exports = {
+  sendInvoiceEmail,
   sendWelcomeEmail,
   sendPasswordResetEmail,
   sendOrderConfirmationEmail,

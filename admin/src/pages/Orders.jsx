@@ -14,7 +14,8 @@ import {
   X,
   CreditCard,
   ExternalLink,
-  FileText
+  FileText,
+  Download
 } from 'lucide-react';
 
 // Courier partners for dispatch. The last one used becomes the default.
@@ -32,6 +33,10 @@ const CARRIERS = [
 export default function Orders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [exportMonth, setExportMonth] = useState(() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  });
   const [activeTab, setActiveTab] = useState('ALL');
   const [expandedOrderId, setExpandedOrderId] = useState(null);
   const [trackingInputs, setTrackingInputs] = useState({});
@@ -218,7 +223,7 @@ export default function Orders() {
     }
   };
 
-  // GST invoice (Zelorich eBill). Created automatically at payment (online) or dispatch (COD).
+  // GST invoices are made by the backend: at payment (online) or dispatch (COD).
   const handleCreateInvoice = async (id) => {
     setActionLoading({ ...actionLoading, [id]: true });
     try {
@@ -227,7 +232,7 @@ export default function Orders() {
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
       });
       const data = await res.json();
-      alert(data.success ? 'GST invoice created in eBill.' : `Invoice failed: ${data.message}`);
+      alert(data.success ? data.message : `Invoice failed: ${data.message}`);
       fetchOrders();
     } catch (err) {
       console.error('Error creating invoice:', err);
@@ -237,38 +242,57 @@ export default function Orders() {
     }
   };
 
+  // Downloads need the login token, so fetch the file and save it from memory.
+  const downloadFile = async (url, fallbackName) => {
+    try {
+      const res = await fetch(url, { headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` } });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        return alert(data.message || 'Download failed.');
+      }
+      const name = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || fallbackName;
+      const blobUrl = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    } catch (err) {
+      console.error('Download error:', err);
+      alert('Failed to connect to server.');
+    }
+  };
+
   const renderInvoiceRow = (order) => {
     const isCod = order.paymentId?.toLowerCase().startsWith('cod') || order.shippingAddress?.paymentMethod === 'COD';
     const eligible = ['PAID', 'DISPATCHED', 'DELIVERED'].includes(order.status) || (order.status === 'PENDING' && isCod);
-    const inv = order.shippingAddress?.invoice;
+    const inv = order.shippingAddress?.gstInvoice;
     if (!eligible && !inv) return null;
     return (
       <div className="flex items-center gap-2 text-slate-600 text-xs flex-wrap">
         <FileText className="w-3.5 h-3.5 text-slate-400" />
         <span className="font-semibold">GST Invoice:</span>
-        {inv?.status === 'CREATED' ? (
-          inv.pdfUrl ? (
-            <a href={inv.pdfUrl} target="_blank" rel="noopener noreferrer" className="text-maroon-700 font-semibold hover:underline inline-flex items-center gap-1">
-              {inv.invoiceNumber || 'View PDF'} <ExternalLink className="w-3 h-3" />
-            </a>
-          ) : (
-            <span className="text-leaf-700 font-semibold">{inv.invoiceNumber || 'Created'}</span>
-          )
+        {inv?.number ? (
+          <button
+            type="button"
+            onClick={() => downloadFile(`${API_BASE}/admin/orders/${order.id}/invoice.pdf`, 'invoice.pdf')}
+            className="text-maroon-700 font-semibold hover:underline inline-flex items-center gap-1"
+          >
+            {inv.number} <Download className="w-3 h-3" />
+          </button>
         ) : (
           <>
-            <span className={inv?.status === 'FAILED' ? 'text-rose-600' : 'text-slate-400'} title={inv?.error || ''}>
-              {inv?.status === 'FAILED' ? 'Failed' : (isCod && order.status === 'PENDING' ? 'On dispatch' : 'Not yet')}
-            </span>
-            {eligible && (
-              <button
-                type="button"
-                onClick={() => handleCreateInvoice(order.id)}
-                disabled={actionLoading[order.id]}
-                className="text-[11px] text-maroon-700 hover:text-maroon-600 font-bold hover:underline"
-              >
-                {inv?.status === 'FAILED' ? 'Retry' : 'Create now'}
-              </button>
-            )}
+            <span className="text-slate-400">{isCod && order.status === 'PENDING' ? 'On dispatch' : 'Not yet'}</span>
+            <button
+              type="button"
+              onClick={() => handleCreateInvoice(order.id)}
+              disabled={actionLoading[order.id]}
+              className="text-[11px] text-maroon-700 hover:text-maroon-600 font-bold hover:underline"
+            >
+              Create now
+            </button>
           </>
         )}
       </div>
@@ -328,9 +352,27 @@ export default function Orders() {
   return (
     <div className="flex-1 bg-slate-50 min-h-screen p-4 md:p-8 text-slate-800">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-900 m-0">Orders Fulfillments</h1>
-        <p className="text-sm text-slate-500 mt-1">Track payments, shipping updates, and customer shipments.</p>
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900 m-0">Orders Fulfillments</h1>
+          <p className="text-sm text-slate-500 mt-1">Track payments, shipping updates, and customer shipments.</p>
+        </div>
+        <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-lg p-2">
+          <span className="text-xs font-semibold text-slate-500 pl-1">GST sales export</span>
+          <input
+            type="month"
+            value={exportMonth}
+            onChange={(e) => setExportMonth(e.target.value)}
+            className="text-sm border border-slate-200 rounded px-2 py-1"
+          />
+          <button
+            type="button"
+            onClick={() => downloadFile(`${API_BASE}/admin/invoices/export?month=${exportMonth}`, `gst-sales-${exportMonth}.csv`)}
+            className="bg-maroon-700 hover:bg-maroon-600 text-white text-xs font-semibold px-3 py-1.5 rounded inline-flex items-center gap-1"
+          >
+            <Download className="w-3.5 h-3.5" /> Download CSV
+          </button>
+        </div>
       </div>
 
       {/* Tabs Menu */}
