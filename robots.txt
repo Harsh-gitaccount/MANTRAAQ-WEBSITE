@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════
-# MantraAQ — robots.txt
+# MantraAQ - robots.txt
 # Allow all search engines and AI tools
 # ═══════════════════════════════════════
 

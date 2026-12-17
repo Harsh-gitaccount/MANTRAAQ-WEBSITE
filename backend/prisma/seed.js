@@ -53,7 +53,7 @@ async function main() {
     },
     {
       name: 'Singhara Vermicelli',
-      description: 'Premium singhara (water chestnut) vermicelli — thin, delicate, and perfect for sweet or savory dishes. A healthier alternative to regular wheat vermicelli. Ideal for upma, payasam, and kheer.',
+      description: 'Premium singhara (water chestnut) vermicelli: thin, delicate, and perfect for sweet or savory dishes. A healthier alternative to regular wheat vermicelli. Ideal for upma, payasam, and kheer.',
       handle: 'singhara-vermicell',
       category: 'Pasta & Noodles',
       tags: ['gluten-free', 'vermicelli', 'singhara', 'healthy'],
@@ -92,7 +92,7 @@ async function main() {
     },
     {
       name: 'Dry Singhara',
-      description: 'Sun-dried singhara (water chestnut) chips — a crunchy and nutritious snack. Can be used for making atta at home or enjoyed as a ready-to-eat snack. Long shelf life, easy to store.',
+      description: 'Sun-dried singhara (water chestnut) chips. A crunchy and nutritious snack. Can be used for making atta at home or enjoyed as a ready-to-eat snack. Long shelf life, easy to store.',
       handle: 'dry-singhara',
       category: 'Dry Snacks',
       tags: ['dried', 'singhara', 'snack', 'chips'],
@@ -105,7 +105,7 @@ async function main() {
     },
     {
       name: 'Singhara Snacks',
-      description: 'Assorted singhara-based snacks — a tasty and healthy option for evening munchies. Made from real singhara flour with traditional spices. Fasting-friendly and full of crunch.',
+      description: 'Assorted singhara-based snacks. A tasty and healthy option for evening munchies. Made from real singhara flour with traditional spices. Fasting-friendly and full of crunch.',
       handle: 'singhara-snacks',
       category: 'Dry Snacks',
       tags: ['snacks', 'singhara', 'fasting', 'ready-to-eat'],

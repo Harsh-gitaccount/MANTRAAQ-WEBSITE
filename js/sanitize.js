@@ -1,5 +1,5 @@
 /**
- * MantraAQ — XSS Sanitization Utility
+ * MantraAQ - XSS Sanitization Utility
  * Strips dangerous HTML patterns from user/API-supplied strings
  * before they are inserted into the DOM via innerHTML templates.
  *
@@ -43,7 +43,7 @@
   }
 
   /**
-   * Sanitize a URL — only allow http(s) and relative paths.
+   * Sanitize a URL - only allow http(s) and relative paths.
    * Returns empty string for javascript:, data:, vbscript: URIs.
    */
   function sanitizeURL(url) {

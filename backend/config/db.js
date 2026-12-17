@@ -1,5 +1,5 @@
 const dns = require('dns');
-// Force IPv4 globally — Render's free tier does not support IPv6 routing
+// Force IPv4 globally - Render's free tier does not support IPv6 routing
 dns.setDefaultResultOrder('ipv4first');
 
 const { PrismaClient } = require('@prisma/client');

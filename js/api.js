@@ -55,7 +55,7 @@ async function apiFetch(endpoint, options = {}) {
 
   const res = await fetch(url, fetchOptions);
 
-  // Handle 401 Unauthorized — auto logout
+  // Handle 401 Unauthorized - auto logout
   if (res.status === 401) {
     const isChangePassword = endpoint.includes('/auth/change-password');
     const isLogin = endpoint.includes('/auth/login');

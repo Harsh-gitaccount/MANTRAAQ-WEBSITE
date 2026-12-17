@@ -1057,7 +1057,7 @@
         wishlistItems = items || [];
         wishlistProductIds = new Set(wishlistItems.map(i => i.productId));
       } catch (err) {
-        // Silently fail — user might not be authenticated
+        // Silently fail - user might not be authenticated
         wishlistItems = [];
         wishlistProductIds = new Set();
       }
