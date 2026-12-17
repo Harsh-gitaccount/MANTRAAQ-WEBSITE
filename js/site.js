@@ -230,16 +230,17 @@
       const now = Date.now();
       const offers = (list || [])
         .filter(c => c && c.code && Number(c.discountValue) > 0 && (!c.expiresAt || new Date(c.expiresAt).getTime() > now))
-        .sort((a, b) => Number(b.discountValue) - Number(a.discountValue))
-        .slice(0, 2)
+        // Easiest to reach first, so the lowest minimum order leads
+        .sort((a, b) => (Number(a.minOrderAmount) || 0) - (Number(b.minOrderAmount) || 0))
+        .slice(0, 3)
         .map(offerLines);
       if (!offers.length) return;
       if (strip) {
-        addOffers(strip, offers, 'strip', [0, 2]);
+        addOffers(strip, offers, 'strip', [0, 1, 2]);
         const sr = $('.nav-strip .sr-only');
         if (sr) sr.textContent += ' ' + offers.map(o => o.strip.join(o.code) + '.').join(' ');
       }
-      if (band) addOffers(band, offers, 'band', [1, 4]);
+      if (band) addOffers(band, offers, 'band', [1, 3, 5]);
     }).catch(() => { /* offers are optional */ });
   }
 
