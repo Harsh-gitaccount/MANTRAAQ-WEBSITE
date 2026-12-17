@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const prisma = require('../config/db');
 const { sendOrderDispatchedEmail, sendDeliveryConfirmationEmail, sendOrderCancellationEmail } = require('../utils/mailer');
 const { getAutoTrackingUrl, cleanTrackingUrl } = require('../utils/carriers');
-const { createInvoiceForOrder } = require('../utils/ebill');
+const { createInvoiceForOrder, buildInvoicePdf, exportInvoicesCsv } = require('../utils/invoice');
 
 const PAYU_MERCHANT_KEY = process.env.PAYU_MERCHANT_KEY;
 const PAYU_MERCHANT_SALT = process.env.PAYU_MERCHANT_SALT;
@@ -883,22 +883,57 @@ exports.updateOrderAddress = async (req, res) => {
 };
 
 /**
- * Create (or retry) the GST invoice in eBill for one order (Admin)
+ * Create the GST invoice for one order now (Admin)
  * POST /api/admin/orders/:id/invoice
  */
 exports.createOrderInvoice = async (req, res) => {
-  try {
-    const result = await createInvoiceForOrder(req.params.id, { force: true });
-    if (result.ok) {
-      return res.status(200).json({ success: true, message: 'Invoice created.', invoice: result.invoice });
-    }
-    return res.status(result.error === 'Order not found.' ? 404 : 502).json({
-      success: false,
-      message: result.error || 'Invoice could not be created.',
+  const result = await createInvoiceForOrder(req.params.id);
+  if (result.ok) {
+    return res.status(200).json({
+      success: true,
+      message: result.created ? `Invoice ${result.invoice.number} created and emailed.` : `Invoice ${result.invoice.number} already exists.`,
       invoice: result.invoice,
     });
+  }
+  const status = result.error === 'Order not found.' ? 404 : 400;
+  return res.status(status).json({ success: false, message: result.error || 'Invoice could not be created.' });
+};
+
+/**
+ * Download an order's GST invoice PDF (Admin)
+ * GET /api/admin/orders/:id/invoice.pdf
+ */
+exports.downloadOrderInvoice = async (req, res) => {
+  try {
+    const order = await prisma.order.findUnique({ where: { id: req.params.id } });
+    const inv = order && order.shippingAddress && order.shippingAddress.gstInvoice;
+    if (!inv) return res.status(404).json({ success: false, message: 'This order has no invoice yet.' });
+    const pdf = await buildInvoicePdf(order);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="MantraAQ-Invoice-${inv.number.replace(/\//g, '-')}.pdf"`);
+    res.send(pdf);
   } catch (error) {
-    console.error('Create invoice error:', error);
-    res.status(500).json({ success: false, message: 'Failed to create invoice.' });
+    console.error('Invoice PDF error:', error);
+    res.status(500).json({ success: false, message: 'Failed to build invoice PDF.' });
+  }
+};
+
+/**
+ * Monthly sales export for GST filing (Admin)
+ * GET /api/admin/invoices/export?month=YYYY-MM
+ */
+exports.exportInvoices = async (req, res) => {
+  try {
+    const month = String(req.query.month || '');
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+      return res.status(400).json({ success: false, message: 'Pick a month, e.g. 2026-12.' });
+    }
+    const { csv } = await exportInvoicesCsv(month);
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="MantraAQ-GST-sales-${month}.csv"`);
+    res.send(csv);
+  } catch (error) {
+    console.error('Invoice export error:', error);
+    res.status(500).json({ success: false, message: 'Failed to export invoices.' });
   }
 };

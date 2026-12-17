@@ -2,7 +2,7 @@ const crypto = require('crypto');
 const { validationResult } = require('express-validator');
 const prisma = require('../config/db');
 const { sendOrderConfirmationEmail } = require('../utils/mailer');
-const { createInvoiceForOrder } = require('../utils/ebill');
+const { createInvoiceForOrder } = require('../utils/invoice');
 
 // ─── PayU configuration ──────────────────────────────────────────────────────
 const PAYU_MERCHANT_KEY = process.env.PAYU_MERCHANT_KEY;
@@ -511,7 +511,7 @@ exports.verifyPayment = async (req, res) => {
       console.error('Confirmation email error:', err),
     );
 
-    // GST invoice in eBill (runs in the background, never blocks the customer)
+    // GST invoice + email (runs in the background, never blocks the customer)
     createInvoiceForOrder(updatedOrder.id);
 
     res.status(200).json({
@@ -615,7 +615,7 @@ exports.payuSuccess = async (req, res) => {
         console.error('Confirmation email error:', err),
       );
 
-      // GST invoice in eBill (runs in the background, never blocks the customer)
+      // GST invoice + email (runs in the background, never blocks the customer)
       createInvoiceForOrder(updatedOrder.id);
     }
 
