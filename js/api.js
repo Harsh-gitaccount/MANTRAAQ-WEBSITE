@@ -211,6 +211,27 @@ async function getOrderById(id) {
   return data.data;
 }
 
+// Save the order's GST invoice PDF to the customer's device.
+async function downloadOrderInvoice(id) {
+  const token = localStorage.getItem('user_token');
+  const res = await fetch(`${API_BASE}/orders/my-orders/${encodeURIComponent(id)}/invoice.pdf`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message || 'Could not download the invoice.');
+  }
+  const name = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || 'MantraAQ-Invoice.pdf';
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 async function cancelOrder(id) {
   const data = await apiFetch(`/orders/my-orders/${id}/cancel`, {
     method: 'POST',
@@ -430,6 +451,7 @@ window.MantraaqAPI = {
   resetPassword,
   getMyOrders,
   getOrderById,
+  downloadOrderInvoice,
   cancelOrder,
   saveGuestOrderKey,
   getGuestOrderKey,

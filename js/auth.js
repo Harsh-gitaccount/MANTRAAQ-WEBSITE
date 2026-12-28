@@ -1332,6 +1332,13 @@ const CustomerAuth = {
           Phone: ${MantraAQSanitize(address.phone || '')}
         `;
 
+        // GST invoice download (made at payment, or at dispatch for COD)
+        const invNumber = order.shippingAddress && order.shippingAddress.gstInvoice && order.shippingAddress.gstInvoice.number;
+        const invoiceHtml = invNumber
+          ? `<button class="order-invoice-btn" onclick="event.stopPropagation(); CustomerAuth.downloadInvoice('${order.id}', this)" style="margin-top: 10px; background: none; border: 1px solid rgba(226,194,127,0.5); color: #e2c27f; border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;">&#8595; Download GST Invoice</button>
+             <span class="payment-sub">Invoice ${MantraAQSanitize(invNumber)}</span>`
+          : (['CANCELLED', 'REFUNDED'].includes(order.status) ? '' : `<span class="payment-sub">GST invoice: ${isCod ? 'ready once your order is dispatched' : 'being prepared'}</span>`);
+
         // Payment Method Text
         const paymentMethodText = isCod ? 'Cash on Delivery (COD)' : 'Paid Online (PayU)';
         const paymentSub = isCod ? 'Pay on Delivery' : (order.paymentId ? `Transaction ID: ${order.paymentId.slice(0, 18)}...` : 'Paid via Card/Netbanking');
@@ -1468,6 +1475,7 @@ const CustomerAuth = {
                       <strong>${paymentMethodText}</strong>
                       <span class="payment-sub">${paymentSub}</span>
                     </p>
+                    ${invoiceHtml}
                   </div>
                 </div>
                 
@@ -1504,6 +1512,18 @@ const CustomerAuth = {
     } else {
       itemEl.classList.add('expanded');
       contentEl.style.maxHeight = contentEl.scrollHeight + 'px';
+    }
+  },
+
+  async downloadInvoice(orderId, btn) {
+    const label = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Downloading...'; }
+    try {
+      await window.MantraaqAPI.downloadOrderInvoice(orderId);
+    } catch (err) {
+      if (window.Toast) window.Toast.error(err.message); else alert(err.message);
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = label; }
     }
   },
 

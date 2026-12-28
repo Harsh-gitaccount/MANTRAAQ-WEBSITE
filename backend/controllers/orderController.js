@@ -152,6 +152,30 @@ exports.getMyOrderById = async (req, res) => {
 };
 
 /**
+ * Download the GST invoice PDF for one of the customer's own orders
+ * GET /api/orders/my-orders/:id/invoice.pdf
+ */
+exports.downloadMyOrderInvoice = async (req, res) => {
+  try {
+    const order = await prisma.order.findUnique({ where: { id: req.params.id } });
+    if (!order || order.userId !== req.user.id) {
+      return res.status(404).json({ success: false, message: 'Order not found.' });
+    }
+    const inv = order.shippingAddress && order.shippingAddress.gstInvoice;
+    if (!inv) {
+      return res.status(404).json({ success: false, message: 'The invoice for this order is not ready yet.' });
+    }
+    const pdf = await buildInvoicePdf(order);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="MantraAQ-Invoice-${inv.number.replace(/\//g, '-')}.pdf"`);
+    res.send(pdf);
+  } catch (error) {
+    console.error('Customer invoice PDF error:', error);
+    res.status(500).json({ success: false, message: 'Failed to build invoice PDF.' });
+  }
+};
+
+/**
  * Cancel a PAID order (customer - ownership check)
  * POST /api/orders/my-orders/:id/cancel
  */

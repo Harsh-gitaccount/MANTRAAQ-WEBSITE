@@ -26,8 +26,9 @@ module.exports = {
     { match: ['atta', 'flour'], hsn: '1106', rate: 5 },
     { match: ['snack', 'namkeen', 'chips'], hsn: '2106', rate: 5 },
     { match: ['glowaq', 'drink', 'wellness'], hsn: '2106', rate: 5 },
-    { match: ['fresh singhara', 'fresh water chestnut'], hsn: '0714', rate: 0 },
-    { match: ['dry singhara', 'dried singhara', 'singhara'], hsn: '0714', rate: 5 },
+    // Fresh and dry singhara: 0% (Shyam's decision, 28 Dec 2026)
+    { match: ['fresh singhara', 'fresh water chestnut'], hsn: '0802', rate: 0 },
+    { match: ['dry singhara', 'dried singhara', 'singhara'], hsn: '0802', rate: 0 },
   ],
   defaultProduct: { hsn: '2106', rate: 5 },
 
