@@ -391,76 +391,158 @@
 
   function initRails() { $$('[data-rail]').forEach(initRail); }
 
-  /* ── 5. Pond-to-plate story: the painted scroll unrolls as the page scrolls.
-     Large screens: pinned, it unrolls sideways. Elsewhere: it hangs and unrolls downwards. ── */
+  /* ── 5. Pond-to-plate story: the painted scroll moves sideways by itself, rolls back
+     and starts again. It rests while off screen, held, or paused by the visitor.
+     Large screens move the heading and paper together; smaller ones only the paper. ── */
   function initStory() {
     const story = $('.story');
     const pin = story && $('.story-pin', story);
     const track = story && $('.story-track', story);
     const paper = story && $('.story-scroll', story);
-    if (!pin || !track || !paper) return;
+    if (!pin || !track || !paper || reduceMotion) return;
     const leaves = $$('.story-leaf', story);
     const bar = $('.story-progress-bar', story);
-    const labels = $$('.story-progress-steps li', story);
+    const steps = $$('.story-progress-steps li', story);
+    const pauseBtn = $('.story-pause', story);
     const wide = window.matchMedia('(min-width: 1000px) and (min-height: 600px)');
-    let mode = 'static', dist = 0, ticking = false;
+    const START_HOLD = 1200, END_HOLD = 3500, TOUCH_HOLD = 3000;
 
-    function updatePinned() {
-      const p = dist ? Math.min(1, Math.max(0, -story.getBoundingClientRect().top / dist)) : 0;
-      const x = p * dist;
-      track.style.transform = `translate3d(${-x}px,0,0)`;
-      if (bar) bar.style.setProperty('--p', p.toFixed(4));
-      const vw = window.innerWidth;
+    let mover = null, dist = 0, lefts = [], x = 0;
+    let hold = START_HOLD;   // ms to rest before drifting on
+    let glide = null;        // a move to a set place: { from, to, ms, t, then }
+    let drag = null, paused = false, focused = false, visible = false;
+    let raf = 0, last = 0;
+
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const speed = () => wide.matches ? 70 : 38; // px per second
+
+    function render() {
+      mover.style.transform = `translate3d(${-x}px,0,0)`;
+      if (bar) bar.style.setProperty('--p', (dist ? x / dist : 0).toFixed(4));
+      const vw = pin.clientWidth;
       let active = 0;
       leaves.forEach((leaf, i) => {
-        const left = paper.offsetLeft + leaf.offsetLeft - x; // both relative to the sticky pin
+        const left = lefts[i] - x;
         // 0 while the leaf is off to the right, 1 once it is well inside the screen
-        const t = Math.min(1, Math.max(0, (vw - left) / (vw * 0.55)));
-        leaf.style.setProperty('--t', t.toFixed(3));
+        leaf.style.setProperty('--t', clamp((vw - left) / (vw * 0.55), 0, 1).toFixed(3));
         if (left < vw * 0.5) active = i;
       });
-      labels.forEach((li, i) => li.classList.toggle('is-active', i === active));
-    }
-    // The open edge of the paper follows a line near the bottom of the screen, with the
-    // bottom rod on it, so the scroll unrolls as you read and is fully open at the end.
-    function updateUnroll() {
-      const h = paper.offsetHeight;
-      const open = Math.min(h, Math.max(28, window.innerHeight * 0.84 - paper.getBoundingClientRect().top));
-      paper.style.setProperty('--open', open >= h ? '100%' : open.toFixed(1) + 'px');
-      leaves.forEach(leaf => {
-        const t = Math.min(1, Math.max(0, (open - leaf.offsetTop) / (leaf.offsetHeight * 0.7)));
-        leaf.style.setProperty('--t', t.toFixed(3));
-      });
-    }
-    function update() {
-      ticking = false;
-      if (mode === 'pinned') updatePinned();
-      else if (mode === 'unroll') updateUnroll();
-    }
-    function onScroll() {
-      if (mode !== 'static' && !ticking) { ticking = true; requestAnimationFrame(update); }
-    }
-    function measure() {
-      mode = reduceMotion ? 'static' : wide.matches ? 'pinned' : 'unroll';
-      story.classList.toggle('is-pinned', mode === 'pinned');
-      story.classList.toggle('is-unroll', mode === 'unroll');
-      story.style.height = '';
-      track.style.transform = '';
-      paper.style.removeProperty('--open');
-      leaves.forEach(leaf => leaf.style.removeProperty('--t'));
-      if (mode === 'pinned') {
-        dist = Math.max(0, track.scrollWidth - window.innerWidth);
-        story.style.height = `${pin.offsetHeight + dist}px`;
-      }
-      update();
+      steps.forEach((li, i) => li.classList.toggle('is-active', i === active));
     }
 
+    function glideTo(to, ms, then) { glide = { from: x, to: clamp(to, 0, dist), ms, t: 0, then }; wake(); }
+    function goToLeaf(i) { glideTo(lefts[i] - pin.clientWidth * (wide.matches ? 0.12 : 0.08), 900, TOUCH_HOLD); }
+
+    function step(dt) {
+      if (drag) return;
+      if (glide) {
+        glide.t = Math.min(1, glide.t + dt / glide.ms);
+        const e = glide.t < 0.5 ? 4 * glide.t ** 3 : 1 - (-2 * glide.t + 2) ** 3 / 2;
+        x = glide.from + (glide.to - glide.from) * e;
+        if (glide.t === 1) { hold = glide.then; glide = null; }
+      } else if (paused || focused) {
+        return;
+      } else if (hold > 0) {
+        hold -= dt;
+        return;
+      } else if (x >= dist) {
+        glideTo(0, 2400, START_HOLD);
+      } else {
+        x = Math.min(dist, x + speed() * dt / 1000);
+        if (x === dist) hold = END_HOLD;
+      }
+      render();
+    }
+    function frame(now) {
+      raf = 0;
+      step(Math.min(64, now - last)); // a long gap (hidden tab) must not make it jump
+      last = now;
+      wake();
+    }
+    function wake() {
+      const idle = !visible || drag || (!glide && (paused || focused));
+      if (idle || raf) return;
+      raf = requestAnimationFrame(now => { last = last && now - last < 100 ? last : now; frame(now); });
+    }
+
+    function measure() {
+      const p = dist ? x / dist : 0;
+      story.classList.add('is-moving');
+      track.style.transform = paper.style.transform = '';
+      mover = wide.matches ? track : paper;
+      const box = pin.getBoundingClientRect();
+      lefts = leaves.map(leaf => leaf.getBoundingClientRect().left - box.left);
+      const margin = parseFloat(getComputedStyle(paper).marginRight) || 0;
+      const end = wide.matches ? track.offsetWidth : paper.getBoundingClientRect().right - box.left + margin;
+      const before = dist;
+      dist = Math.max(0, end - pin.clientWidth);
+      if (dist !== before) glide = null;
+      x = p * dist;
+      render();
+      wake();
+    }
+
+    function setPaused(on) {
+      paused = on;
+      hold = 0;
+      pauseBtn.classList.toggle('is-paused', on);
+      $('span', pauseBtn).textContent = on ? 'Play' : 'Pause';
+      wake();
+    }
+    if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!paused));
+    steps.forEach((li, i) => li.addEventListener('click', () => goToLeaf(i)));
+
+    // Hold it still with a finger or the mouse, or drag it either way
+    let dragged = false;
+    paper.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || !e.isPrimary) return;
+      dragged = false;
+      glide = null;
+      drag = { id: e.pointerId, startX: e.clientX, from: x };
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.startX;
+      if (!dragged && Math.abs(dx) < 6) return;
+      dragged = true;
+      paper.classList.add('is-dragging');
+      x = clamp(drag.from - dx, 0, dist);
+      render();
+    });
+    const release = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null;
+      paper.classList.remove('is-dragging');
+      hold = dragged ? TOUCH_HOLD : 600;
+      wake();
+    };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    paper.addEventListener('dragstart', e => e.preventDefault());
+    paper.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+    // Keyboard users: bring the focused link into view and keep it there
+    paper.addEventListener('focusin', e => {
+      if (!e.target.matches(':focus-visible')) return;
+      focused = true;
+      goToLeaf(leaves.indexOf(e.target.closest('.story-leaf')));
+    });
+    paper.addEventListener('focusout', () => { focused = false; wake(); });
+    pin.addEventListener('scroll', () => { pin.scrollLeft = 0; });
+
     measure();
-    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', measure);
-    if ('ResizeObserver' in window) new ResizeObserver(() => { if (mode === 'pinned') measure(); else onScroll(); }).observe(track);
-    // Images can change the track size once they load
-    $$('img', track).forEach(img => { if (!img.complete) img.addEventListener('load', measure, { once: true }); });
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(paper);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }, { threshold: 0.25 }).observe(pin);
+      // Paintings wait off to the side, so load them all as the section comes near
+      const near = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        $$('img', paper).forEach(img => { img.loading = 'eager'; });
+      }, { rootMargin: '600px 0px' });
+      near.observe(pin);
+    } else { visible = true; wake(); }
   }
 
   /* ── 6. Parallax images and footer word ──────────────────────── */

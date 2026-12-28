@@ -431,7 +431,6 @@
         <p class="lead">Singhara is the fruit of a plant that floats on Bihar's ponds. Here's how it gets from the water to your kitchen.</p>
         <p class="story-credit">Told in Madhubani, the folk painting of Mithila, the same wetlands our singhara comes from.</p>
         <p class="story-artist">Original Madhubani drawings: <em>Nayanabhirama</em> by Shivam Chaudhary</p>
-        <span class="story-hint" aria-hidden="true"><span class="story-hint-d">Scroll</span><span class="story-hint-m">Scroll</span> to unroll <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
       <div class="story-scroll">
         <span class="story-roll story-roll--start" aria-hidden="true"></span>
@@ -476,9 +475,10 @@
         <span class="story-roll story-roll--end" aria-hidden="true"></span>
       </div>
     </div>
-    <div class="story-progress" aria-hidden="true">
-      <div class="story-progress-bar"><i></i></div>
-      <ol class="story-progress-steps"><li class="is-active">Grow</li><li>Harvest</li><li>Mill</li><li>Pack</li></ol>
+    <div class="story-progress">
+      <div class="story-progress-bar" aria-hidden="true"><i></i></div>
+      <ol class="story-progress-steps"><li class="is-active"><button type="button">Grow</button></li><li><button type="button">Harvest</button></li><li><button type="button">Mill</button></li><li><button type="button">Pack</button></li></ol>
+      <button class="story-pause" type="button"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Pause</span></button>
     </div>
   </div>
 </section>

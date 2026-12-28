@@ -607,10 +607,9 @@ body.site {
   .rail-mini .rail-btn svg { width: 16px; height: 16px; }
 }
 
-/* ══ STORY: a Madhubani scroll that unrolls sideways ═════════════ */
-/* Phones, tablets, short screens: the painted scroll hangs vertically and
-   site.js (.is-unroll) unrolls it downwards as the page scrolls. On large screens
-   site.js adds .is-pinned and turns vertical scrolling into the sideways unroll. */
+/* ══ STORY: a Madhubani scroll that moves sideways by itself ═════ */
+/* site.js adds .is-moving and drives the movement. Without JS, or when the visitor
+   asks for reduced motion, the scroll hangs vertically, fully open and still. */
 .story { background: var(--maroon); color: var(--ivory); position: relative; padding: clamp(72px, 10vw, 140px) 0; }
 .story .eyebrow { color: var(--gold); }
 .story-intro { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) clamp(32px, 5vw, 48px); }
@@ -619,16 +618,6 @@ body.site {
 .story-credit { margin-top: 22px; font-family: var(--font-display); font-style: italic; font-size: 16px; color: var(--gold-2); max-width: 40ch; }
 .story-artist { margin-top: 10px; font-family: var(--font-brand); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); max-width: 44ch; }
 .story-artist em { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 15px; letter-spacing: 0; text-transform: none; }
-.story-hint {
-  display: inline-flex; align-items: center; gap: 10px; margin-top: 30px;
-  font-family: var(--font-brand); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-2);
-}
-.story-hint-d, .story.is-pinned .story-hint-m { display: none; }
-.story.is-pinned .story-hint-d { display: inline; }
-.story-hint svg { width: 16px; height: 16px; animation: story-nudge 1.8s var(--ease) infinite; }
-@keyframes story-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
-.story:not(.is-pinned) .story-hint svg { rotate: 90deg; }
-
 /* The paper. Shared look; the borders and rods depend on the direction it unrolls. */
 .story-scroll { position: relative; background-color: var(--paper-art); box-shadow: 0 30px 70px rgba(30, 4, 10, .35); }
 .story-leaf { position: relative; display: flex; flex-direction: column; gap: 20px; }
@@ -643,109 +632,106 @@ body.site {
 .story-leaf-cta svg { width: 16px; height: 16px; flex: none; }
 .story-progress { display: none; }
 
-/* ── Hanging scroll (everything but the pinned layout) ──
+/* ── Hanging scroll (no JS, reduced motion) ──
    Flower borders run down both sides, gold-tipped rods sit across the top and bottom. */
-.story:not(.is-pinned) .story-scroll {
-  --band: 30px; --pad: calc(var(--band) + 22px); --rod-out: 12px; --open: 100%;
+.story:not(.is-moving) .story-scroll {
+  --band: 30px; --pad: calc(var(--band) + 22px); --rod-out: 12px;
   margin: 0 calc(var(--gutter) + 6px); padding: 0 var(--pad);
   background:
     url(/assets/images/art/band-flower-v.webp) 0 0 / var(--band) auto repeat-y,
     url(/assets/images/art/band-flower-v.webp) 100% 0 / var(--band) auto repeat-y,
     var(--paper-art);
-  /* Only the unrolled part shows; the sides stay open so the rod tips are not cut */
-  clip-path: inset(0 -40px calc(100% - var(--open) - 12px) -40px);
 }
-.story:not(.is-pinned) .story-leaf { --t: 1; padding: 34px 0; }
-.story:not(.is-pinned) .story-leaf + .story-leaf::before {
+.story:not(.is-moving) .story-leaf { padding: 34px 0; }
+.story:not(.is-moving) .story-leaf + .story-leaf::before {
   content: ''; position: absolute; left: 4%; right: 4%; top: 0; height: 4px;
   background: radial-gradient(circle, rgba(108, 17, 33, .38) 1.3px, transparent 1.8px) 0 0 / 11px 4px repeat-x;
 }
-/* Paintings uncover top to bottom; the 60px margin keeps the pack's shadow from being cut square */
-.story:not(.is-pinned) .story-leaf-art { height: 230px; justify-content: center; clip-path: inset(-60px -60px calc((1 - var(--t)) * (100% + 120px) - 60px) -60px); }
-.story:not(.is-pinned) .story-leaf-art img { height: 100%; width: auto; max-width: 100%; }
-.story:not(.is-pinned) .story-leaf-art--pair { display: none; }
-.story:not(.is-pinned) .story-leaf-text { opacity: calc(.15 + .85 * var(--t)); transform: translateY(calc((1 - var(--t)) * 28px)); }
-.story:not(.is-pinned) .story-roll {
+.story:not(.is-moving) .story-leaf-art { height: 230px; justify-content: center; }
+.story:not(.is-moving) .story-leaf-art img { height: 100%; width: auto; max-width: 100%; }
+.story:not(.is-moving) .story-leaf-art--pair { display: none; }
+.story:not(.is-moving) .story-roll {
   display: block; position: relative; z-index: 2; height: 24px; margin: 0 calc((var(--pad) + var(--rod-out)) * -1); border-radius: 12px;
   background: linear-gradient(180deg, #b39a68 0%, #efe2c3 30%, #f8f0dc 45%, #dcc79c 72%, #a88c5a 100%);
   box-shadow: 0 14px 30px rgba(30, 4, 10, .35);
 }
-.story:not(.is-pinned) .story-roll::before, .story:not(.is-pinned) .story-roll::after {
+.story:not(.is-moving) .story-roll::before, .story:not(.is-moving) .story-roll::after {
   content: ''; position: absolute; top: 6px; width: 16px; height: 12px; border-radius: 4px;
   background: linear-gradient(180deg, #8f6a2c, var(--gold-2) 45%, #8f6a2c);
 }
-.story:not(.is-pinned) .story-roll::before { left: -14px; }
-.story:not(.is-pinned) .story-roll::after { left: auto; right: -14px; }
-.story:not(.is-pinned) .story-roll--start { margin-bottom: 4px; }
-/* While unrolling, the bottom rod rides the edge of the open paper */
-.story.is-unroll .story-roll--end { position: absolute; left: 0; right: 0; margin: 0 calc(var(--rod-out) * -1); top: calc(var(--open) - 12px); }
+.story:not(.is-moving) .story-roll::before { left: -14px; }
+.story:not(.is-moving) .story-roll::after { left: auto; right: -14px; }
+.story:not(.is-moving) .story-roll--start { margin-bottom: 4px; }
 @media (min-width: 700px) {
-  .story:not(.is-pinned) .story-scroll { margin-inline: max(calc(var(--gutter) + 12px), calc((100% - 860px) / 2)); }
-  .story:not(.is-pinned) .story-leaf { flex-direction: row; align-items: center; gap: 40px; padding: 44px 8px; }
-  .story:not(.is-pinned) .story-leaf-art { order: 0; flex: 0 0 44%; height: 300px; }
-  .story:not(.is-pinned) .story-leaf-text { flex: 1; }
+  .story:not(.is-moving) .story-scroll { margin-inline: max(calc(var(--gutter) + 12px), calc((100% - 860px) / 2)); }
+  .story:not(.is-moving) .story-leaf { flex-direction: row; align-items: center; gap: 40px; padding: 44px 8px; }
+  .story:not(.is-moving) .story-leaf-art { order: 0; flex: 0 0 44%; height: 300px; }
+  .story:not(.is-moving) .story-leaf-text { flex: 1; }
 }
 @media (max-width: 600px) {
-  .story:not(.is-pinned) .story-scroll { --band: 22px; --pad: calc(var(--band) + 14px); --rod-out: 6px; }
-  .story:not(.is-pinned) .story-roll::before { left: -9px; width: 11px; }
-  .story:not(.is-pinned) .story-roll::after { right: -9px; width: 11px; }
-  .story:not(.is-pinned) .story-leaf-art { height: 200px; }
-  .story:not(.is-pinned) .story-leaf h3 { font-size: 28px; }
+  .story:not(.is-moving) .story-scroll { --band: 22px; --pad: calc(var(--band) + 14px); --rod-out: 6px; }
+  .story:not(.is-moving) .story-roll::before { left: -9px; width: 11px; }
+  .story:not(.is-moving) .story-roll::after { right: -9px; width: 11px; }
+  .story:not(.is-moving) .story-leaf-art { height: 200px; }
+  .story:not(.is-moving) .story-leaf h3 { font-size: 28px; }
 }
 
-/* ── Pinned sideways unroll (large screens) ── */
-.story.is-pinned { padding: 0; }
-.story.is-pinned .story-pin {
-  position: sticky; top: 0; height: 100vh; overflow: hidden;
+/* ── Moving scroll: the whole track moves on large screens ── */
+.story.is-moving { padding: 0; }
+.story.is-moving .story-pin {
+  position: relative; height: 100vh; overflow: hidden;
   display: flex; flex-direction: column; justify-content: center;
   padding: calc(var(--nav-h) + 10px) 0 24px;
 }
-.story.is-pinned .story-track {
+.story.is-moving .story-track {
   display: flex; align-items: center; width: max-content; will-change: transform;
   padding: 0 max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
 }
-.story.is-pinned .story-intro { flex: 0 0 auto; width: clamp(340px, 32vw, 500px); margin: 0 clamp(56px, 7vw, 120px) 0 0; padding: 0; }
-.story.is-pinned .story-scroll {
+.story.is-moving .story-intro { flex: 0 0 auto; width: clamp(340px, 32vw, 500px); margin: 0 clamp(56px, 7vw, 120px) 0 0; padding: 0; }
+.story.is-moving .story-scroll {
   --band: 40px;
   display: flex; height: min(calc(100vh - var(--nav-h) - 150px), 660px); min-height: 420px; padding: 0; border-radius: 2px;
   background:
     url(/assets/images/art/band-flower.webp) 0 0 / auto var(--band) repeat-x,
     url(/assets/images/art/band-flower.webp) 0 100% / auto var(--band) repeat-x,
     var(--paper-art);
+  /* Swipe or drag sideways; vertical swipes still scroll the page */
+  touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none;
 }
-.story.is-pinned .story-leaf + .story-leaf::before {
+.story.is-moving .story-scroll.is-dragging { cursor: grabbing; }
+.story.is-moving .story-leaf + .story-leaf::before {
   content: ''; position: absolute; left: 0; width: 4px;
   background: radial-gradient(circle, rgba(108, 17, 33, .38) 1.3px, transparent 1.8px) 0 0 / 4px 11px repeat-y;
 }
-.story.is-pinned .story-leaf-art img { height: 100%; width: auto; object-fit: contain; }
-.story.is-pinned .story-leaf {
+.story.is-moving .story-leaf-art img { height: 100%; width: auto; object-fit: contain; }
+.story.is-moving .story-leaf {
   --t: 1;
   flex: none; flex-direction: row; align-items: center; gap: clamp(32px, 3.4vw, 56px);
   padding: calc(var(--band) + 34px) clamp(44px, 4.4vw, 76px);
 }
-.story.is-pinned .story-leaf + .story-leaf::before { top: 18%; bottom: 18%; }
-.story.is-pinned .story-leaf-text {
+.story.is-moving .story-leaf + .story-leaf::before { top: 18%; bottom: 18%; }
+.story.is-moving .story-leaf-text {
   flex: 0 0 clamp(250px, 21vw, 320px);
   opacity: calc(.12 + .88 * var(--t)); transform: translateX(calc((1 - var(--t)) * 70px));
 }
-.story.is-pinned .story-leaf-art {
+.story.is-moving .story-leaf-art {
   order: 0; height: 100%; flex: none;
   clip-path: inset(0 calc((1 - var(--t)) * 100%) 0 0);
 }
-.story.is-pinned .story-leaf-art img { max-width: none; transform: scale(calc(1.06 - .06 * var(--t))); transform-origin: left center; }
-.story.is-pinned .story-leaf-art--pair { display: flex; margin-left: calc(clamp(32px, 3.4vw, 56px) * -.4); }
-.story.is-pinned .story-leaf--pack .story-leaf-art { height: 94%; }
-.story.is-pinned .story-leaf--pack .story-leaf-art img { transform: translateY(calc((1 - var(--t)) * 40px)); }
-.story.is-pinned .story-leaf--pack { padding-right: clamp(56px, 6vw, 110px); }
+.story.is-moving .story-leaf-art img { max-width: none; transform: scale(calc(1.06 - .06 * var(--t))); transform-origin: left center; }
+.story.is-moving .story-leaf-art--pair { display: flex; margin-left: calc(clamp(32px, 3.4vw, 56px) * -.4); }
+.story.is-moving .story-leaf--pack .story-leaf-art { height: 94%; }
+.story.is-moving .story-leaf--pack .story-leaf-art img { transform: translateY(calc((1 - var(--t)) * 40px)); }
+.story.is-moving .story-leaf--pack { padding-right: clamp(56px, 6vw, 110px); }
 
 /* Rolled paper ends with gold rod tips */
-.story.is-pinned .story-roll {
+.story.is-moving .story-roll {
   display: block; position: relative; flex: 0 0 26px; margin: -12px 0; border-radius: 13px;
   background: linear-gradient(90deg, #b39a68 0%, #efe2c3 30%, #f8f0dc 45%, #dcc79c 72%, #a88c5a 100%);
   box-shadow: 0 18px 40px rgba(30, 4, 10, .35);
 }
-.story.is-pinned .story-roll--start { margin-left: -13px; }
-.story.is-pinned .story-roll--end { margin-right: -13px; }
+.story.is-moving .story-roll--start { margin-left: -13px; }
+.story.is-moving .story-roll--end { margin-right: -13px; }
 .story-roll::before, .story-roll::after {
   content: ''; position: absolute; left: 7px; width: 12px; height: 18px; border-radius: 4px;
   background: linear-gradient(90deg, #8f6a2c, var(--gold-2) 45%, #8f6a2c);
@@ -753,18 +739,50 @@ body.site {
 .story-roll::before { top: -16px; }
 .story-roll::after { bottom: -16px; }
 
-/* Progress: four steps along a gold thread */
-.story.is-pinned .story-progress {
+/* Progress: four steps along a gold thread, and the pause button */
+.story.is-moving .story-progress {
   display: flex; align-items: center; gap: 26px; width: 100%; max-width: var(--max); margin: 26px auto 0; padding: 0 var(--gutter);
 }
 .story-progress-bar { flex: 0 0 180px; height: 2px; background: rgba(243, 236, 219, .18); overflow: hidden; }
 .story-progress-bar i { display: block; height: 100%; background: var(--gold-2); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
 .story-progress-steps { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
-.story-progress-steps li { font-family: var(--font-brand); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(243, 236, 219, .42); transition: color .4s; }
-.story-progress-steps li.is-active { color: var(--gold-2); }
+.story-progress button {
+  min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  font-family: var(--font-brand); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(243, 236, 219, .6); transition: color .4s;
+}
+.story-progress button:hover, .story-progress li.is-active button { color: var(--gold-2); }
+.story-progress .story-pause { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; color: var(--gold-2); }
+.story-pause svg { width: 16px; height: 16px; fill: currentColor; }
+.story-pause .icon-play, .story-pause.is-paused .icon-pause { display: none; }
+.story-pause.is-paused .icon-play { display: block; }
 
-@media (prefers-reduced-motion: reduce) {
-  .story-hint svg { animation: none; }
+/* Phones, tablets, short screens: the heading stays put and only the paper moves */
+@media (max-width: 999px), (max-height: 599px) {
+  .story.is-moving { padding: clamp(72px, 10vw, 140px) 0; }
+  .story.is-moving .story-pin { display: block; height: auto; padding: 0; }
+  .story.is-moving .story-track { display: block; width: auto; padding: 0; will-change: auto; }
+  .story.is-moving .story-intro { width: auto; margin: 0 auto; padding: 0 var(--gutter) clamp(44px, 6vw, 56px); }
+  .story.is-moving .story-scroll {
+    --band: 26px;
+    width: max-content; height: auto; min-height: 0; margin: 0 var(--gutter) 28px; will-change: transform;
+  }
+  .story.is-moving .story-leaf {
+    flex-direction: column; align-items: flex-start; gap: 20px;
+    width: min(78vw, 360px); padding: calc(var(--band) + 24px) 26px;
+  }
+  .story.is-moving .story-leaf-text { flex: none; transform: translateX(calc((1 - var(--t)) * 28px)); }
+  .story.is-moving .story-leaf h3 { font-size: 28px; }
+  .story.is-moving .story-leaf-art, .story.is-moving .story-leaf--pack .story-leaf-art {
+    order: -1; width: 100%; height: 200px; justify-content: center;
+    /* the 60px margin keeps the pack's shadow from being cut square */
+    clip-path: inset(-60px calc((1 - var(--t)) * (100% + 60px) - 60px) -60px -60px);
+  }
+  .story.is-moving .story-leaf-art img { max-width: 100%; }
+  .story.is-moving .story-leaf-art--pair { display: none; }
+  .story.is-moving .story-progress { gap: 0 18px; margin-top: 0; }
+  .story-progress-bar { display: none; }
+  .story-progress-steps { gap: 18px; }
+  .story-progress button { letter-spacing: .1em; }
 }
 
 /* ══ WHY SINGHARA (bento) ═════════════════════════════════════════ */
