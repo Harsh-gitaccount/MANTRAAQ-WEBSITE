@@ -85,6 +85,7 @@ app.use(cors({
     }
   },
   credentials: true,
+  exposedHeaders: ['Content-Disposition'], // lets the browser read invoice file names
 }));
 
 // ─── 5. Body Parsers ────────────────────────────────────────
