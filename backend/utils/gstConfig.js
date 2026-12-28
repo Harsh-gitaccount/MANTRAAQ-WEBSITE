@@ -26,9 +26,10 @@ module.exports = {
     { match: ['atta', 'flour'], hsn: '1106', rate: 5 },
     { match: ['snack', 'namkeen', 'chips'], hsn: '2106', rate: 5 },
     { match: ['glowaq', 'drink', 'wellness'], hsn: '2106', rate: 5 },
-    // Fresh and dry singhara: 0% (Shyam's decision, 28 Dec 2026)
+    // Fresh singhara: nil GST. Dry singhara: 5%, tariff 0813 40 20
+    // "singoda whole (water nut)" (Notification 9/2025-CT(Rate)).
     { match: ['fresh singhara', 'fresh water chestnut'], hsn: '0802', rate: 0 },
-    { match: ['dry singhara', 'dried singhara', 'singhara'], hsn: '0802', rate: 0 },
+    { match: ['dry singhara', 'dried singhara', 'singhara'], hsn: '0813', rate: 5 },
   ],
   defaultProduct: { hsn: '2106', rate: 5 },
 
